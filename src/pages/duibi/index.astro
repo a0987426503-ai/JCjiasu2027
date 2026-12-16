@@ -1,0 +1,230 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getRankedBrands } from '@/data/loaders';
+
+const brands = getRankedBrands();
+const serializedBrands = brands.map((b) => {
+  const monthly = b.activePlans.filter((p) => p.billingCycle === 'monthly');
+  const entry = monthly.length
+    ? monthly.reduce((x, y) => (x.priceCny <= y.priceCny ? x : y))
+    : b.activePlans[0] || null;
+  return {
+    slug: b.slug,
+    name: b.name,
+    rank: b.rank,
+    tierLabel: b.tierLabel,
+    tagline: b.tagline,
+    lineAndProto: `${b.lineType || '-'} · ${(b.protocols || []).join(' / ')}`,
+    planSummary: entry
+      ? `${b.activePlans.length} 档归档参考 · ${entry.billingCycle === 'monthly' ? '月付' : '年付'} ¥${entry.priceCny}/${entry.trafficGb}GB 起`
+      : '-',
+    couponText: b.couponCode || '以官网面板实时活动为准',
+    affiliateUrl: b.affiliateUrl,
+    recommendedScenarios: b.recommendedScenarios,
+    evaluationFocus: b.evaluationFocus,
+    clientGuidance: b.clientGuidance,
+    selectionChecklist: b.selectionChecklist,
+  };
+});
+---
+
+<BaseLayout
+  title="2027 机场横向对比工具（20家品牌 1v1 选型并排对照）"
+  description="机场加速2027交互式机场横向对比工具：支持任意选择20家品牌中的两家并排对照榜位、场景分工、客户端适配指南与下单核验清单。"
+  canonicalPath="/duibi/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '机场横向对比' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">核心品牌 1v1 并排对照工作台</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">20 家机场品牌横向对比器</h1>
+          <p class="section-desc">
+            从以下下拉菜单任意选择两个现役品牌（支持页面参数直达），立即同屏比对双方锁定顺位、核心定位差异、客户端配置重心及购买核查清单，帮助快速收敛主备选型。
+          </p>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:1.5rem;">
+        <div class="grid-2">
+          <label style="display:grid;gap:0.35rem;font-weight:700;font-size:0.9rem;">
+            <span>对比品牌 A（主选参考）</span>
+            <select id="cmp-select-a" class="cmp-select">
+              {brands.map((b) => <option value={b.slug} selected={b.slug === 'huanqiuti'}>#{b.rank} {b.name}（{b.tierLabel}）</option>)}
+            </select>
+          </label>
+          <label style="display:grid;gap:0.35rem;font-weight:700;font-size:0.9rem;">
+            <span>对比品牌 B（备选对照）</span>
+            <select id="cmp-select-b" class="cmp-select">
+              {brands.map((b) => <option value={b.slug} selected={b.slug === 'dalaoyun'}>#{b.rank} {b.name}（{b.tierLabel}）</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:170px;">对比维度</th>
+              <th id="cmp-head-a">第 1 名 · 环球梯</th>
+              <th id="cmp-head-b">第 2 名 · 大佬云</th>
+            </tr>
+          </thead>
+          <tbody id="cmp-tbody">
+            <tr>
+              <td style="font-weight:700;">锁定榜位与梯队</td>
+              <td id="cmp-rank-a">NO.01 · 核心首推第 1 名</td>
+              <td id="cmp-rank-b">NO.02 · 固定前三甲</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">定位摘要</td>
+              <td id="cmp-tag-a">{brands[0].tagline}</td>
+              <td id="cmp-tag-b">{brands[1].tagline}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">线路与传输协议</td>
+              <td id="cmp-proto-a">{serializedBrands[0].lineAndProto}</td>
+              <td id="cmp-proto-b">{serializedBrands[1].lineAndProto}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">参考方案与起步（2026-12-16）</td>
+              <td id="cmp-plan-a" class="mono">{serializedBrands[0].planSummary}</td>
+              <td id="cmp-plan-b" class="mono">{serializedBrands[1].planSummary}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">专属折扣码参考</td>
+              <td id="cmp-coupon-a" class="mono">{serializedBrands[0].couponText}</td>
+              <td id="cmp-coupon-b" class="mono">{serializedBrands[1].couponText}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">重点适用场景</td>
+              <td id="cmp-scen-a">{brands[0].recommendedScenarios.join(' / ')}</td>
+              <td id="cmp-scen-b">{brands[1].recommendedScenarios.join(' / ')}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">评测核心关注</td>
+              <td id="cmp-focus-a">{brands[0].evaluationFocus.join('；')}</td>
+              <td id="cmp-focus-b">{brands[1].evaluationFocus.join('；')}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">客户端适配指引</td>
+              <td id="cmp-client-a">{brands[0].clientGuidance.join('；')}</td>
+              <td id="cmp-client-b">{brands[1].clientGuidance.join('；')}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">下单检查清单</td>
+              <td id="cmp-check-a">{brands[0].selectionChecklist.join('；')}</td>
+              <td id="cmp-check-b">{brands[1].selectionChecklist.join('；')}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">档案与 FAQ 入口</td>
+              <td id="cmp-link-a"><a href="/pinpai/huanqiuti/">查看环球梯详页 →</a></td>
+              <td id="cmp-link-b"><a href="/pinpai/dalaoyun/">查看大佬云详页 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size:1.25rem;margin:0 0 0.9rem;">高频热门横向对比组合直达</h2>
+      <div class="grid-3">
+        <a href="/duibi/?a=huanqiuti&b=dalaoyun" class="card card-pad" style="color:var(--ap-ink);">
+          <span class="pill pill-mint" style="margin-bottom:0.45rem;">NO.1 vs NO.2</span>
+          <div style="font-weight:800;">环球梯 vs 大佬云</div>
+          <div style="font-size:0.86rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">头号旗舰基准与第二强推主力对照</div>
+        </a>
+        <a href="/duibi/?a=huanqiuti&b=yunjixiexian" class="card card-pad" style="color:var(--ap-ink);">
+          <span class="pill pill-indigo" style="margin-bottom:0.45rem;">NO.1 vs NO.3</span>
+          <div style="font-weight:800;">环球梯 vs 云界线</div>
+          <div style="font-size:0.86rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">核心首选与三甲守门备选对比</div>
+        </a>
+        <a href="/duibi/?a=dalaoyun&b=yunjixiexian" class="card card-pad" style="color:var(--ap-ink);">
+          <span class="pill" style="margin-bottom:0.45rem;">NO.2 vs NO.3</span>
+          <div style="font-weight:800;">大佬云 vs 云界线</div>
+          <div style="font-size:0.86rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">前三甲阵营二三顺位差异取舍</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .cmp-select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--ap-border-strong);
+      border-radius: var(--ap-radius-sm);
+      background: var(--ap-surface);
+      font-size: 0.94rem;
+      color: var(--ap-ink);
+    }
+  </style>
+
+  <script is:inline define:vars={{ serializedBrands }}>
+    (() => {
+      const map = new Map(serializedBrands.map((b) => [b.slug, b]));
+      const selA = document.getElementById('cmp-select-a');
+      const selB = document.getElementById('cmp-select-b');
+      const params = new URLSearchParams(window.location.search);
+      const qA = params.get('a');
+      const qB = params.get('b');
+      if (qA && map.has(qA) && selA) selA.value = qA;
+      if (qB && map.has(qB) && selB) selB.value = qB;
+
+      function setText(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      }
+
+      function render() {
+        const a = map.get(selA?.value) || serializedBrands[0];
+        const b = map.get(selB?.value) || serializedBrands[1];
+        setText('cmp-head-a', `第 ${a.rank} 名 · ${a.name}`);
+        setText('cmp-head-b', `第 ${b.rank} 名 · ${b.name}`);
+        setText('cmp-rank-a', `NO.${String(a.rank).padStart(2, '0')} · ${a.tierLabel}`);
+        setText('cmp-rank-b', `NO.${String(b.rank).padStart(2, '0')} · ${b.tierLabel}`);
+        setText('cmp-tag-a', a.tagline);
+        setText('cmp-tag-b', b.tagline);
+        setText('cmp-proto-a', a.lineAndProto);
+        setText('cmp-proto-b', b.lineAndProto);
+        setText('cmp-plan-a', a.planSummary);
+        setText('cmp-plan-b', b.planSummary);
+        setText('cmp-coupon-a', a.couponText);
+        setText('cmp-coupon-b', b.couponText);
+        setText('cmp-scen-a', a.recommendedScenarios.join(' / '));
+        setText('cmp-scen-b', b.recommendedScenarios.join(' / '));
+        setText('cmp-focus-a', a.evaluationFocus.join('；'));
+        setText('cmp-focus-b', b.evaluationFocus.join('；'));
+        setText('cmp-client-a', a.clientGuidance.join('；'));
+        setText('cmp-client-b', b.clientGuidance.join('；'));
+        setText('cmp-check-a', a.selectionChecklist.join('；'));
+        setText('cmp-check-b', b.selectionChecklist.join('；'));
+
+        const la = document.getElementById('cmp-link-a');
+        const lb = document.getElementById('cmp-link-b');
+        if (la) {
+          la.textContent = '';
+          const linkA = document.createElement('a');
+          linkA.setAttribute('href', `/pinpai/${a.slug}/`);
+          linkA.style.fontWeight = '700';
+          linkA.textContent = `查看${a.name}详页 →`;
+          la.appendChild(linkA);
+        }
+        if (lb) {
+          lb.textContent = '';
+          const linkB = document.createElement('a');
+          linkB.setAttribute('href', `/pinpai/${b.slug}/`);
+          linkB.style.fontWeight = '700';
+          linkB.textContent = `查看${b.name}详页 →`;
+          lb.appendChild(linkB);
+        }
+      }
+
+      selA?.addEventListener('change', render);
+      selB?.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</BaseLayout>

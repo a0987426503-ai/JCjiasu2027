@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import BrandCard from '@/components/BrandCard.astro';
+import { getRankedBrands } from '@/data/loaders';
+
+const brands = getRankedBrands();
+const tier1to3 = brands.slice(0, 3);
+const tier4to9 = brands.slice(3, 9);
+const tier10to20 = brands.slice(9);
+---
+
+<BaseLayout
+  title="20 家核心机场品牌档案大全（按 2027 锁定榜位检索）"
+  description="完整浏览机场加速2027收录的20家现役核心机场品牌独立档案，包含环球梯、大佬云、云界线及全部20家品牌选型指引与200条品牌FAQ。"
+  canonicalPath="/pinpai/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '20 家品牌档案馆' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">20 家现役核心机场矩阵</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">20 家机场品牌档案馆</h1>
+          <p class="section-desc">
+            严格围绕最新版 20 家现役名单建档（历史 23 家参考名录已独立隔离）。点击任意品牌进入独立档案页，查阅其定位、客户端建议与 10 条专属问答。
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <input
+            id="brand-filter-input"
+            type="search"
+            placeholder="输入品牌名筛选（如：环球梯）"
+            aria-label="按名称筛选机场品牌"
+            style="padding:0.52rem 0.85rem;border:1px solid var(--ap-border-strong);border-radius:var(--ap-radius-sm);font-size:0.9rem;min-width:220px;"
+          />
+        </div>
+      </div>
+
+      <div id="brand-filter-empty" class="notice-box" hidden style="margin-bottom:1.25rem;">
+        未找到匹配该关键词的品牌，请清空输入框查看全部 20 家核心机场档案。
+      </div>
+
+      <div class="brand-group" data-group="1-3" style="margin-bottom:2.2rem;">
+        <h2 style="font-size:1.22rem;margin:0 0 0.9rem;">前三甲固定核心阵营（第 1–3 名）</h2>
+        <div class="grid-3">
+          {
+            tier1to3.map((b) => (
+              <div class="brand-item" data-brand-name={`${b.name} ${b.slug} ${b.recommendedScenarios.join(' ')}`}>
+                <BrandCard brand={b} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="brand-group" data-group="4-9" style="margin-bottom:2.2rem;">
+        <h2 style="font-size:1.22rem;margin:0 0 0.9rem;">第二梯队与固定进阶阵营（第 4–9 名）</h2>
+        <div class="grid-3">
+          {
+            tier4to9.map((b) => (
+              <div class="brand-item" data-brand-name={`${b.name} ${b.slug} ${b.recommendedScenarios.join(' ')}`}>
+                <BrandCard brand={b} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div id="tier-10-20" class="brand-group" data-group="10-20">
+        <h2 style="font-size:1.22rem;margin:0 0 0.9rem;">完整档案补充矩阵（第 10–20 名）</h2>
+        <div class="grid-3">
+          {
+            tier10to20.map((b) => (
+              <div class="brand-item" data-brand-name={`${b.name} ${b.slug} ${b.recommendedScenarios.join(' ')}`}>
+                <BrandCard brand={b} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('brand-filter-input');
+      const items = [...document.querySelectorAll('.brand-item')];
+      const groups = [...document.querySelectorAll('.brand-group')];
+      const empty = document.getElementById('brand-filter-empty');
+      if (!input) return;
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        let visibleCount = 0;
+        items.forEach((el) => {
+          const hay = (el.getAttribute('data-brand-name') || '').toLowerCase();
+          const show = !q || hay.includes(q);
+          el.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        groups.forEach((g) => {
+          const hasVisible = [...g.querySelectorAll('.brand-item')].some((el) => el.style.display !== 'none');
+          g.style.display = hasVisible ? '' : 'none';
+        });
+        if (empty) empty.hidden = visibleCount > 0;
+      });
+    })();
+  </script>
+</BaseLayout>

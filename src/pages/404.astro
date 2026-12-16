@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="您访问的页面不存在或已迁移，请返回机场加速2027首页、排行榜、品牌库或使用站内全文检索。"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width:720px;text-align:center;">
+      <span class="pill pill-rose mono" style="margin-bottom:0.8rem;">ERROR 404 · PAGE NOT FOUND</span>
+      <h1 style="margin:0 0 0.75rem;font-size:clamp(1.7rem,3vw,2.4rem);">抱歉，您访问的页面不存在</h1>
+      <p style="margin:0 0 1.6rem;color:var(--ap-ink-secondary);">
+        该链接可能已变更或输入有误。您可以直接返回首页门户、查看 2027 固定机场排行榜，或通过站内搜索查找目标品牌与文章。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+        <a href="/" class="btn btn-primary">返回首页门户</a>
+        <a href="/paihangbang/" class="btn btn-mint">查看 2027 排行榜</a>
+        <a href="/pinpai/" class="btn btn-outline">浏览 20 家品牌库</a>
+        <a href="/sousuo/" class="btn btn-outline">站内全文搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

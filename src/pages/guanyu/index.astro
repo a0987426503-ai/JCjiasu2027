@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="关于机场加速2027"
+  description="了解机场加速2027（jichangjiasu2027.homes）的建站宗旨、20家精选机场服务边界、数据透明原则与编辑独立声明。"
+  canonicalPath="/guanyu/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '关于本站' }]} />
+
+  <section class="section-tight">
+    <div class="container prose">
+      <span class="pill pill-indigo" style="margin-bottom:0.65rem;">About AeroPulse 2027</span>
+      <h1 style="margin:0 0 1rem;font-size:clamp(1.55rem,2.8vw,2.15rem);">关于{SITE.name}</h1>
+      <p>
+        <strong>{SITE.name}</strong>（正式域名：https://jichangjiasu2027.homes/）是一家专注于 2027 年中文机场推荐、排行榜整理、20 家主流品牌独立档案建设、套餐单 GB 成本拆解以及开源客户端实操指引的独立消费决策评测博客。
+      </p>
+      <h2>我们的核心编辑立场</h2>
+      <p>
+        区别于盲目转载过时帖子的聚合站，本站坚持三项建站底线：第一，现役 20 家核心品牌榜位与历史参考名单严格隔离，全站统一读取同一份锁定数据源；第二，严格执行一手资料核验原则，在缺乏最新官方原始档案前绝不拿旧网页价格冒充现价，也不虚构测速数字与虚假评价；第三，技术教程服务于真实选购与稳定落地，避免网站滑向脱离消费决策的纯概念百科。
+      </p>
+      <h2>核心延伸页面</h2>
+      <ul>
+        <li><a href="/fangfalun/">独立评测方法论与核查准则</a></li>
+        <li><a href="/pilu/">商业推广与返佣透明披露</a></li>
+        <li><a href="/paihangbang/">2027 机场推荐固定总排行榜</a></li>
+        <li><a href="/lianxi/">联系编辑部与信息勘误渠道</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

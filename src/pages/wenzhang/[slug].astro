@@ -1,0 +1,198 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FaqBlock from '@/components/FaqBlock.astro';
+import { getBrandBySlug, getSeedArticles } from '@/data/loaders';
+import { SITE } from '@/data/site';
+
+export function getStaticPaths() {
+  return getSeedArticles().map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const relatedBrandCards = article.relatedBrands
+  .map((s) => getBrandBySlug(s))
+  .filter((b): b is NonNullable<typeof b> => Boolean(b));
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt,
+  mainEntityOfPage: new URL(`/wenzhang/${article.slug}/`, SITE.domain).toString(),
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+};
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  canonicalPath={`/wenzhang/${article.slug}/`}
+  ogType="article"
+  jsonLd={articleLd}
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: '原创文章', href: '/wenzhang/' },
+      { label: article.category },
+    ]}
+  />
+
+  <article class="section-tight">
+    <div class="container">
+      <div class="prose" style="margin-bottom:2rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
+          <span class="pill pill-indigo">{article.category}</span>
+          <span class="pill mono">关键词：{article.primaryKeyword}</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ap-ink-muted);">
+            发布：{article.publishedAt} · 更新：{article.updatedAt}
+          </span>
+        </div>
+
+        <h1 style="margin:0 0 1rem;font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.25;">{article.title}</h1>
+
+        <div class="answer-first-box" style="margin-bottom:1.5rem;">
+          <div style="font-weight:800;font-size:0.88rem;color:var(--ap-indigo);margin-bottom:0.3rem;">核心结论速览（Answer-First）</div>
+          <p style="margin:0;color:var(--ap-ink);">{article.answerFirst}</p>
+        </div>
+
+        <nav class="card card-pad" aria-label="本文目录" style="margin-bottom:1.75rem;">
+          <div style="font-weight:800;margin-bottom:0.45rem;">本文内容大纲</div>
+          <ol style="margin:0;padding-left:1.25rem;display:grid;gap:0.3rem;">
+            {
+              article.sections.map((sec, idx) => (
+                <li>
+                  <a href={`#sec-${idx + 1}`}>{sec.heading}</a>
+                </li>
+              ))
+            }
+            <li><a href="#faq-section-heading">常见问题解答（{article.faqs.length} 条）</a></li>
+          </ol>
+        </nav>
+
+        {
+          article.sections.map((sec, idx) => (
+            <section id={`sec-${idx + 1}`} style="margin-bottom:2rem;">
+              <h2>{sec.heading}</h2>
+              {sec.paragraphs.map((p) => <p>{p}</p>)}
+              {sec.subsections &&
+                sec.subsections.map((sub) => (
+                  <div style="margin:1.1rem 0;">
+                    <h3 style="margin:0 0 0.5rem;font-size:1.08rem;color:var(--ap-ink);">{sub.subheading}</h3>
+                    {sub.paragraphs.map((sp) => (
+                      <p>{sp}</p>
+                    ))}
+                  </div>
+                ))}
+              {sec.table && (
+                <div class="table-wrap" style="margin-top:1rem;">
+                  <table class="data-table">
+                    {sec.table.caption && <caption style="padding:0.6rem 1rem;text-align:left;font-weight:700;color:var(--ap-ink-muted);">{sec.table.caption}</caption>}
+                    <thead>
+                      <tr>
+                        {sec.table.headers.map((h) => <th>{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((row) => (
+                        <tr>
+                          {row.map((cell) => <td>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))
+        }
+      </div>
+
+      <section class="card card-pad" style="margin-bottom:1.5rem;">
+        <h2 style="margin:0 0 0.85rem;font-size:1.18rem;">关联推荐品牌与延伸阅读</h2>
+        <div class="grid-3" style="margin-bottom:1rem;">
+          {
+            relatedBrandCards.map((b) => {
+              const monthly = b.activePlans.filter((p) => p.billingCycle === 'monthly');
+              const entry = monthly.length
+                ? monthly.reduce((x, y) => (x.priceCny <= y.priceCny ? x : y))
+                : b.activePlans[0] || null;
+              return (
+                <div class="card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                      <span class:list={['pill mono', b.rank === 1 ? 'pill-mint' : '']}>
+                        NO.{String(b.rank).padStart(2, '0')}
+                      </span>
+                      {b.couponCode && <span class="pill pill-indigo mono">码 {b.couponCode}</span>}
+                    </div>
+                    <div style="font-weight:800;font-size:1.06rem;margin-bottom:0.25rem;">
+                      <a href={`/pinpai/${b.slug}/`} style="color:var(--ap-ink);">{b.name}</a>
+                    </div>
+                    <div style="font-size:0.84rem;color:var(--ap-ink-secondary);margin-bottom:0.4rem;">{b.tagline}</div>
+                    {entry && (
+                      <div class="mono" style="font-size:0.8rem;color:var(--ap-indigo);font-weight:700;">
+                        {entry.billingCycle === 'monthly' ? '月付' : '年付'} ¥{entry.priceCny}/{entry.trafficGb}GB 起（归档参考）
+                      </div>
+                    )}
+                  </div>
+                  <div style="display:grid;gap:0.4rem;padding-top:0.55rem;border-top:1px solid var(--ap-border);">
+                    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                      <a href={`/pinpai/${b.slug}/`} class="btn btn-outline" style="padding:0.35rem 0.7rem;font-size:0.8rem;">
+                        详页档案
+                      </a>
+                      {b.affiliateUrl && (
+                        <a
+                          href={b.affiliateUrl}
+                          target="_blank"
+                          rel="nofollow sponsored noopener noreferrer"
+                          class="btn btn-mint"
+                          style="padding:0.35rem 0.7rem;font-size:0.8rem;"
+                        >
+                          注册 ↗
+                        </a>
+                      )}
+                    </div>
+                    {b.affiliateUrl && (
+                      <div style="font-size:0.72rem;color:var(--ap-ink-muted);">
+                        含推广链接，通过链接注册可能为本站带来佣金。
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+          {
+            article.internalLinks.map((lnk) => (
+              <a href={lnk.href} class="btn btn-outline" style="padding:0.45rem 0.9rem;font-size:0.86rem;">
+                {lnk.label} →
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <FaqBlock
+        title="本文独立常见问题解答（10 条）"
+        subtitle="围绕本文核心主题逐条编写，问题与回答已同步至结构化 FAQPage JSON-LD。"
+        faqs={article.faqs}
+      />
+    </div>
+  </article>
+</BaseLayout>

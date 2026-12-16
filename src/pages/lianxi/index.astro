@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="联系我们与信息勘误反馈"
+  description="联系机场加速2027编辑部：提交品牌套餐更新证据、客户端教程建议或页面内容勘误。"
+  canonicalPath="/lianxi/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '联系我们' }]} />
+
+  <section class="section-tight">
+    <div class="container prose">
+      <span class="pill pill-indigo" style="margin-bottom:0.65rem;">编辑部联络与勘误通道</span>
+      <h1 style="margin:0 0 1rem;font-size:clamp(1.55rem,2.8vw,2.15rem);">联系编辑部与信息勘误渠道</h1>
+      <p>
+        我们非常欢迎一线使用者、开源社区维护者以及品牌运营方就机场加速2027全站内容提供真实有效的勘误反馈、官网最新控制台变更凭据、客户端新版本适配提示或读者常见困扰补充。
+      </p>
+      <div class="card card-pad" style="margin:1.25rem 0;">
+        <div style="font-weight:700;margin-bottom:0.35rem;">官方编辑与勘误联络邮箱</div>
+        <div class="mono" style="font-size:1.05rem;color:var(--ap-indigo);">{SITE.email}</div>
+        <p style="margin:0.5rem 0 0;font-size:0.9rem;color:var(--ap-ink-secondary);">
+          来信建议附上需调整的具体网页路径、对应字段的当前实际状态说明，以及官方公开页面或控制台截图依据，以便编辑团队高效复核并完成数据库同步更新。
+        </p>
+      </div>
+      <h2>受理原则与边界说明</h2>
+      <ul>
+        <li>对于提供明确一手官方依据的套餐价目调整、域名变更或已下线档位清理需求，编辑团队在完成复核后会尽快安排更新。</li>
+        <li>本站严格遵循固定排位锁与信息真实红线，不受理任何形式的有偿删评、付费购买榜首排位或要求恢复展示已取消历史套餐的请求。</li>
+        <li>为保护访客联络隐私，请勿在来信邮件中附加任何涉及您个人账号密码或完整订阅密钥的敏感字符串。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

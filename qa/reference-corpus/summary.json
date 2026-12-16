@@ -1,0 +1,444 @@
+{
+  "generatedAt": "2026-12-16T09:53:17.603Z",
+  "sites": {
+    "jichangcc2027": {
+      "base": "https://jichangcc2027.click",
+      "sitemapUrlCount": 198,
+      "fetchedOkCount": 198,
+      "failedCount": 0,
+      "failures": [],
+      "nonArticlePaths": [
+        "/",
+        "/about/",
+        "/airports/",
+        "/airports/bianyuan/",
+        "/airports/dalaoyun/",
+        "/airports/feiv/",
+        "/airports/guangnianti/",
+        "/airports/guangsuyun/",
+        "/airports/huanqiuti/",
+        "/airports/jilian/",
+        "/airports/kexin/",
+        "/airports/kuaili/",
+        "/airports/langwang/",
+        "/airports/lingdongyun/",
+        "/airports/liulianyuan/",
+        "/airports/muguangjiasu/",
+        "/airports/shandianshu/",
+        "/airports/shanyue/",
+        "/airports/shenxingjiasu/",
+        "/airports/sujie/",
+        "/airports/tiziyun/",
+        "/airports/yinxingren/",
+        "/airports/yunjixiexian/",
+        "/categories/",
+        "/categories/clients/",
+        "/categories/methodology/",
+        "/categories/pitfalls/",
+        "/categories/plans/",
+        "/categories/reviews/",
+        "/categories/routing/",
+        "/compare/",
+        "/contact/",
+        "/disclaimer/",
+        "/faq/",
+        "/glossary/",
+        "/guides/",
+        "/observations/",
+        "/observations/bgp-transit-queue-sample/",
+        "/observations/iepl-dedicated-queue-sample/",
+        "/observations/onetime-traffic-queue-sample/",
+        "/observations/phase01-template-baseline-archive/",
+        "/privacy/",
+        "/rankings/",
+        "/reviews/",
+        "/roadmap/",
+        "/terms/",
+        "/tools/",
+        "/tools/plan-calculator/"
+      ],
+      "shell": {
+        "title": "2027 独立机场推荐排行榜与横向评测 | 机场观察局",
+        "navs": [
+          [
+            {
+              "href": "/",
+              "text": "首页榜单"
+            },
+            {
+              "href": "/rankings/",
+              "text": "排行榜"
+            },
+            {
+              "href": "/airports/",
+              "text": "品牌大全"
+            },
+            {
+              "href": "/compare/",
+              "text": "横向对比"
+            },
+            {
+              "href": "/reviews/",
+              "text": "深度评测"
+            },
+            {
+              "href": "/tools/plan-calculator/",
+              "text": "套餐计算器"
+            },
+            {
+              "href": "/guides/",
+              "text": "选购指南"
+            },
+            {
+              "href": "/articles/",
+              "text": "技术百科"
+            }
+          ],
+          [
+            {
+              "href": "/",
+              "text": "首页榜单 →"
+            },
+            {
+              "href": "/rankings/",
+              "text": "排行榜 →"
+            },
+            {
+              "href": "/airports/",
+              "text": "品牌大全 →"
+            },
+            {
+              "href": "/compare/",
+              "text": "横向对比 →"
+            },
+            {
+              "href": "/reviews/",
+              "text": "深度评测 →"
+            },
+            {
+              "href": "/tools/plan-calculator/",
+              "text": "套餐计算器 →"
+            },
+            {
+              "href": "/guides/",
+              "text": "选购指南 →"
+            },
+            {
+              "href": "/articles/",
+              "text": "技术百科 →"
+            },
+            {
+              "href": "/roadmap/",
+              "text": "200篇规划与采证标准 →"
+            },
+            {
+              "href": "/faq/",
+              "text": "常见问题与帮助 →"
+            },
+            {
+              "href": "/search/",
+              "text": "站内检索 →"
+            }
+          ],
+          [
+            {
+              "href": "/",
+              "text": "机场推荐首页"
+            },
+            {
+              "href": "/rankings/",
+              "text": "2027 机场推荐排行榜"
+            },
+            {
+              "href": "/airports/",
+              "text": "20 家机场品牌大全"
+            },
+            {
+              "href": "/compare/",
+              "text": "20 家机场横向对比"
+            },
+            {
+              "href": "/reviews/",
+              "text": "机场深度评测中心"
+            },
+            {
+              "href": "/guides/",
+              "text": "机场选购与避坑指南"
+            },
+            {
+              "href": "/airports/huanqiuti/",
+              "text": "第1名：环球梯详页"
+            },
+            {
+              "href": "/airports/dalaoyun/",
+              "text": "第2名：大佬云详页"
+            },
+            {
+              "href": "/airports/yunjixiexian/",
+              "text": "第3名：云界线详页"
+            }
+          ],
+          [
+            {
+              "href": "/articles/",
+              "text": "全部正式文章"
+            },
+            {
+              "href": "/categories/",
+              "text": "内容栏目总览"
+            },
+            {
+              "href": "/categories/reviews/",
+              "text": "机场评测专栏"
+            },
+            {
+              "href": "/categories/plans/",
+              "text": "套餐解析专栏"
+            },
+            {
+              "href": "/categories/routing/",
+              "text": "线路观察专栏"
+            },
+            {
+              "href": "/categories/pitfalls/",
+              "text": "选购避坑专栏"
+            },
+            {
+              "href": "/categories/clients/",
+              "text": "客户端实操专栏"
+            },
+            {
+              "href": "/categories/methodology/",
+              "text": "核查方法论专栏"
+            }
+          ],
+          [
+            {
+              "href": "/tools/plan-calculator/",
+              "text": "套餐真实单 GB 计算器"
+            },
+            {
+              "href": "/observations/",
+              "text": "商业观察档案核查库"
+            },
+            {
+              "href": "/glossary/",
+              "text": "跨境线路与计费术语库"
+            },
+            {
+              "href": "/tools/",
+              "text": "实用核查工具中心"
+            },
+            {
+              "href": "/roadmap/",
+              "text": "内容规划与 7 项采证标准"
+            },
+            {
+              "href": "/articles/evidence-traceability-and-disclosure-policy/",
+              "text": "证据采集与披露准则"
+            },
+            {
+              "href": "/articles/independent-airport-review-verification-standard/",
+              "text": "独立评测准入标准"
+            }
+          ],
+          [
+            {
+              "href": "/faq/",
+              "text": "常见问题与帮助 (FAQ)"
+            },
+            {
+              "href": "/contact/",
+              "text": "内容纠错、联系与反馈渠道"
+            },
+            {
+              "href": "/about/",
+              "text": "关于机场观察局"
+            },
+            {
+              "href": "/disclaimer/#disclosure",
+              "text": "商业推广及佣金披露"
+            },
+            {
+              "href": "/privacy/",
+              "text": "隐私政策与零追踪说明"
+            },
+            {
+              "href": "/disclaimer/",
+              "text": "免责声明与风险提示"
+            },
+            {
+              "href": "/terms/",
+              "text": "网站使用条款"
+            },
+            {
+              "href": "/search/",
+              "text": "站内全文检索"
+            }
+          ]
+        ],
+        "footerSnippet": "机场观察局 Jichang Observer 独立机场推荐排行榜 · 让每一次选择，都有据可查。 专注于2027 机场推荐、机场排名、20家机场横向对比、真实套餐拆解与推广透明披露。 坚持推广关系明示、已证套餐快照可查与独立结论隔离；未获完整一手证据核验的条目一律标注「待核实（pending_verification）」。 收录机场品牌 20 家 已发布评测与专题 149 篇 商业观察档案队列 4 组 核心内容专栏 6 类 机场榜单与品牌入口 机场推荐首页 2027 机场推荐排行榜 20 家机场品牌大全 20 家机场横向对比 机场深度评测中心 机场选购与避坑指南 第1名：环球梯详页 第2名：大佬云详页 第3名：云界线详页 六大内容专栏 全部正式文章 内容栏目总览 机场评测专栏 套餐解析专栏 线路观察专栏 选购避坑专栏 客户端实操专栏 核查方法论专栏 套餐算价、档案与采证规范 套餐真实单 GB 计算器 商业观察档案核查库 跨境线路与计费术语库 实用核查工具中心 内容规划与 7 项采证标准 证据采集与披露准则 独立评测准入标准 常见问题、合规披露与联系 常见问题与帮助 (FAQ) 内容纠错、联系与反馈渠道 关于机场观察局 商业推广及佣金披露 隐私政策与零追踪说明 免责声明与风险提示 网站使用条款 站内全文检索 编辑与勘误联络： editorial@jichangcc2027.click （仅受理真实证据线索与勘误核实，商业推广链接与客观风控结论严格隔离） © 2026 机场观察局 (Jichang Observer) · jichangcc2027.click · 版权所有 · 独立机场推荐与客观信息披露并行",
+        "stylesheets": [
+          "/_astro/BaseLayout.DEW3too4.css"
+        ],
+        "colors": [
+          "#7DD3FC",
+          "#FFFFFF",
+          "#93C5FD",
+          "#FDE68A",
+          "#0F3D6E",
+          "#38BDF8",
+          "#164B7E",
+          "#1C5A8F",
+          "#11253E",
+          "#60A5FA",
+          "#233A56",
+          "#94A3B8"
+        ]
+      }
+    },
+    "tizijiasu2027": {
+      "base": "https://tizijiasu2027.top",
+      "sitemapUrlCount": 237,
+      "fetchedOkCount": 237,
+      "failedCount": 0,
+      "failures": [],
+      "nonArticlePaths": [
+        "/",
+        "/about/",
+        "/airports/",
+        "/airports/bianyuan/",
+        "/airports/dalaoyun/",
+        "/airports/feiv/",
+        "/airports/guangnianti/",
+        "/airports/guangsuyun/",
+        "/airports/huanqiuti/",
+        "/airports/jilian/",
+        "/airports/kexin/",
+        "/airports/kuaili/",
+        "/airports/langwang/",
+        "/airports/lingdongyun/",
+        "/airports/liulianyuan/",
+        "/airports/muguangjiasu/",
+        "/airports/shandianshu/",
+        "/airports/shanyue/",
+        "/airports/shenxingjiasu/",
+        "/airports/sujie/",
+        "/airports/tiziyun/",
+        "/airports/yinxingren/",
+        "/airports/yunjixiexian/",
+        "/archives/historical-23/",
+        "/compare/",
+        "/contact/",
+        "/disclosure/",
+        "/evidence/",
+        "/faq/",
+        "/guides/",
+        "/plans/",
+        "/privacy/",
+        "/rankings/",
+        "/reviews/",
+        "/terms/",
+        "/tools/plan-calculator/"
+      ],
+      "shell": {
+        "title": "2027 机场推荐排行榜与环球梯深度评测 | 梯子加速2027",
+        "navs": [
+          [
+            {
+              "href": "/",
+              "text": "精选首页"
+            },
+            {
+              "href": "/rankings/",
+              "text": "机场排行 ▾"
+            },
+            {
+              "href": "/rankings/",
+              "text": "20 家持久化总榜 固定 Top3 + 4–6 / 10–20 锁定排位"
+            },
+            {
+              "href": "/archives/historical-23/",
+              "text": "核心 20 家 vs 历代参考档案 了解核心精选目录与历代品牌整理脉络"
+            },
+            {
+              "href": "/airports/",
+              "text": "品牌档案 ▾"
+            },
+            {
+              "href": "/airports/huanqiuti/",
+              "text": "第 1 名 · 环球梯深度档案 10 档齐全在售方案 + 60 节点实测表现"
+            },
+            {
+              "href": "/airports/dalaoyun/",
+              "text": "第 2 名 · 大佬云档案 IEPL/IPLC 专线与多梯度周期方案解析"
+            },
+            {
+              "href": "/airports/yunjixiexian/",
+              "text": "第 3 名 · 云界线档案 150GB 高配额入门与年付特惠对比"
+            },
+            {
+              "href": "/airports/",
+              "text": "全部 20 家机场大全 逐家浏览专线协议、专属优惠码与套餐明细"
+            },
+            {
+              "href": "/compare/",
+              "text": "套餐比价 ▾"
+            },
+            {
+              "href": "/compare/",
+              "text": "20 家横向对比矩阵 协议、起步月付、年付折算一表对照"
+            },
+            {
+              "href": "/plans/",
+              "text": "全站套餐价格总览 月付 / 年付 / 按量不限时分类比价"
+            },
+            {
+              "href": "/tools/plan-calculator/",
+              "text": "单 GB 成本计算器 含节点倍率与年付总量防踩坑精算"
+            },
+            {
+              "href": "/reviews/",
+              "text": "实证评测 ▾"
+            },
+            {
+              "href": "/reviews/",
+              "text": "深度评测与对比中心 环球梯38专题 + 19家独立评测 + 36篇对比"
+            },
+            {
+              "href": "/articles/huanqiuti-vs-dalaoyun/",
+              "text": "环球梯 vs 大佬云对比 第1名与第2名全档位套餐及实证对比"
+            },
+            {
+              "href": "/evidence/",
+              "text": "MiaoKo 与面板证据库 测速、流媒体解锁与官网界面截图归档"
+            },
+            {
+              "href": "/guides/",
+              "text": "教程百科 ▾"
+            },
+            {
+              "href": "/guides/",
+              "text": "客户端与分流教程 Clash Verge Rev / sing-box / Shadowrocket"
+            },
+            {
+              "href": "/articles/",
+              "text": "全部原创深度文章 200 篇 Answer-First 评测、对比与指南"
+            },
+            {
+              "href": "/faq/",
+              "text": "常见问答"
+            }
+          ]
+        ],
+        "footerSnippet": "梯子加速2027 tizijiasu2027.top 专注 2027 年机场推荐、20 家核心机场持久化排行榜、品牌独立深度评测、套餐价格与单 GB 成本精算、线路实证资料归档及客户端使用指南。 20 家精选品牌 200 篇原创文章 环球梯 10 档在售 含推广链接，通过链接注册可能为本站带来佣金。 机场排行榜 2027 机场推荐排行榜 第 1 名 · 环球梯（主推） 第 2 名 · 大佬云 第 3 名 · 云界线 第 4–6 名 · 榴莲云 / 神行加速 / 闪电鼠 第 7 名 · 闪跃 第 8 名 · 极连云 第 9 名 · 光速云 20 家机场品牌大全 20 家机场综合比较 环球梯旗舰专题（第 1 名） 环球梯深度评测 环球梯 10 档套餐价格大全 环球梯学生套餐（¥96/年） 环球梯月付套餐对比（¥19 起） 环球梯不限时流量包 环球梯 60 节点地区分布 环球梯线路与协议分析 环球梯优惠码 HQ66 攻略 环球梯适用人群分析 环球梯与其他机场对比 环球梯常见问题专题 环球梯购买指南 机场评测与比较 20 家机场独立评测总览 机场综合实力对比矩阵 机场套餐价格比较总表 单 GB 成本精算计算器 月付机场推荐榜 年付机场推荐榜 不限时流量包比较 主力机场与备用机场组合 Trojan 与 VLESS 协议对比 机场线路与晚高峰场景 MiaoKo 实证资料中心 机场选购决策指南 客户端与技术教程 Windows 客户端教程 macOS 客户端教程 Android 客户端教程 iOS 客户端教程 Clash 系列教程 sing-box 客户端教程 OpenClash 软路由教程 Mihomo 客户端教程 VLESS 协议调优教程 Trojan 与专线架构教程 机场订阅安全配置 DNS 防污染配置知识 网络连接问题排查 机场流量计费与倍率 内容与服务中心 全部深度评测中心 全",
+        "stylesheets": [
+          "/_astro/index.Ck0H-z0R.css"
+        ],
+        "colors": [
+          "#111"
+        ]
+      }
+    }
+  }
+}

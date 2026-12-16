@@ -1,0 +1,45 @@
+:root {
+  /* AeroPulse 2027 — Precision Editorial Lab Palette */
+  --ap-canvas: #F6F8FB;
+  --ap-canvas-subtle: #EDF1F7;
+  --ap-surface: #FFFFFF;
+  --ap-surface-elevated: #FAFBFD;
+
+  --ap-ink: #0F172A;
+  --ap-ink-secondary: #334155;
+  --ap-ink-muted: #64748B;
+
+  --ap-border: #E2E8F0;
+  --ap-border-strong: #CBD5E1;
+
+  --ap-indigo: #4338CA;
+  --ap-indigo-dark: #312E81;
+  --ap-indigo-deep: #1E1B4B;
+  --ap-indigo-soft: #EEF2FF;
+  --ap-indigo-border: #C7D2FE;
+
+  --ap-mint: #059669;
+  --ap-mint-bright: #10B981;
+  --ap-mint-soft: #ECFDF5;
+  --ap-mint-border: #A7F3D0;
+
+  --ap-amber: #B45309;
+  --ap-amber-soft: #FFFBEB;
+  --ap-amber-border: #FDE68A;
+
+  --ap-rose: #BE123C;
+  --ap-rose-soft: #FFF1F2;
+  --ap-rose-border: #FECDD3;
+
+  --ap-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --ap-font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --ap-max-w: 1240px;
+  --ap-gutter: clamp(1rem, 3vw, 2rem);
+  --ap-radius-sm: 8px;
+  --ap-radius-md: 12px;
+  --ap-radius-lg: 18px;
+  --ap-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ap-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --ap-shadow-md: 0 10px 28px rgba(30, 27, 75, 0.08);
+}

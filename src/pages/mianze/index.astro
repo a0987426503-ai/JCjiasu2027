@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="免责声明与服务风险提示"
+  description="机场加速2027（jichangjiasu2027.homes）免责声明：消费信息参考边界、动态服务变更风险、合规使用提醒及软件下载安全提示。"
+  canonicalPath="/mianze/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '免责声明' }]} />
+
+  <section class="section-tight">
+    <div class="container prose">
+      <span class="pill pill-rose" style="margin-bottom:0.65rem;">Disclaimer & Risk Notice</span>
+      <h1 style="margin:0 0 1rem;font-size:clamp(1.55rem,2.8vw,2.15rem);">免责声明与消费风险提示</h1>
+      <p>
+        机场加速2027提供的全部排行榜档案、评测文章、套餐拆解与客户端操作教程均仅作客观消费参考与信息整理之用，不构成任何形式的投资建议、法律保证或商业 SLA 履约担保。
+      </p>
+      <h2>重要风险提示</h2>
+      <ol>
+        <li><strong>服务动态变化风险</strong>：第三方跨境网络服务商的定价策略、节点可用性、地区解锁范围与运营存续状况均可能随上游机房与市场环境发生动态变化，下单前请务必核实官方控制台实时条款。</li>
+        <li><strong>分阶段试水原则</strong>：对于任意初次接触的品牌，强烈建议仅从单月或最小可行周期入手验证本地宽带兼容性，切勿盲目大额囤积长周期套餐。</li>
+        <li><strong>合规合法使用边界</strong>：请严格遵守您所在地法律法规与各大服务商的审计及可接受使用政策（AUP），切勿使用相关网络工具从事侵权盗版、网络攻击或违法违规活动。</li>
+        <li><strong>客户端下载安全</strong>：请务必从官方开源项目发布页或正规应用商店下载客户端软件，因安装来路不明破解软件造成的设备受损与账号泄露由使用者自行承担责任。</li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

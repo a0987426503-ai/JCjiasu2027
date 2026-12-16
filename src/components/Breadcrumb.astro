@@ -1,0 +1,37 @@
+---
+import { SITE } from '@/data/site';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+
+const ldJson = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, SITE.domain).toString() } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumb container" aria-label="面包屑导航">
+  {
+    items.map((item, idx) => (
+      <>
+        {idx > 0 && <span aria-hidden="true">/</span>}
+        {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </>
+    ))
+  }
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ldJson)} />

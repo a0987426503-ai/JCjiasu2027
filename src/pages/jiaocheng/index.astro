@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="2027 机场客户端与协议教程百科中心"
+  description="覆盖桌面端、移动端与路由器环境的开源代理客户端选型、托管订阅导入流程、现代传输协议解析及防泄露实操教程。"
+  canonicalPath="/jiaocheng/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '客户端与协议教程' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">客户端软件配置与分流知识库</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">客户端与协议教程中心</h1>
+          <p class="section-desc">
+            选好一家靠谱机场只是第一步，把订阅配置在可信开源软件里并启用准确的规则分流，才能兼顾国内原生速度、海外流畅响应与个人流量保护。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="card card-pad">
+          <div style="font-weight:800;margin-bottom:0.35rem;">一、只认开源或正版商店软件</div>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            桌面端请直接到开源代码托管仓库核对发布版本，苹果端使用独立非国区账号从正版应用商店获取，坚决远离来源不明的整合安装器。
+          </p>
+        </div>
+        <div class="card card-pad">
+          <div style="font-weight:800;margin-bottom:0.35rem;">二、默认启用规则分流而非全局</div>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            日常浏览请保持规则分流模式，让国内办公平台、金融软件和软件仓库直接走本土宽带，只把跨境请求送入代理节点。
+          </p>
+        </div>
+        <div class="card card-pad">
+          <div style="font-weight:800;margin-bottom:0.35rem;">三、异常排查先看本地时钟</div>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            全节点同时握手中继失败时，九成概率源于电脑时间偏移、虚拟网卡冲突或订阅过期未刷新，先做系统自动对时再切换网口。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:2rem;">
+        <article class="card card-pad">
+          <span class="pill pill-indigo" style="margin-bottom:0.5rem;">全平台客户端实操</span>
+          <h2 style="margin:0 0 0.45rem;font-size:1.18rem;">
+            <a href="/wenzhang/clash-verge-singbox-subscription-setup-2027/" style="color:var(--ap-ink);">
+              2027 现代主流桌面与移动端代理客户端全流程部署指南
+            </a>
+          </h2>
+          <p style="margin:0 0 0.75rem;color:var(--ap-ink-secondary);font-size:0.92rem;">
+            详解各平台正版软件获取检验、托管链接一键同步动作、分流与全局切换边界，以及终端研发必备虚拟网卡模式注意事项。
+          </p>
+          <a href="/wenzhang/clash-verge-singbox-subscription-setup-2027/" style="font-weight:700;">阅读完整配置教程 →</a>
+        </article>
+
+        <article class="card card-pad">
+          <span class="pill pill-mint" style="margin-bottom:0.5rem;">安全与防泄露</span>
+          <h2 style="margin:0 0 0.45rem;font-size:1.18rem;">
+            <a href="/wenzhang/airport-subscription-security-dns-leak-prevention/" style="color:var(--ap-ink);">
+              机场订阅链接安全与域名解析防污染指南
+            </a>
+          </h2>
+          <p style="margin:0 0 0.75rem;color:var(--ap-ink-secondary);font-size:0.92rem;">
+            解析为什么不应随意把个人订阅地址上传到来源不明的第三方网页转换，以及如何排查浏览器与本地宽带引起的解析泄露。
+          </p>
+          <a href="/wenzhang/airport-subscription-security-dns-leak-prevention/" style="font-weight:700;">阅读安全防护指南 →</a>
+        </article>
+      </div>
+
+      <h2 style="font-size:1.25rem;margin:0 0 0.9rem;">常见传输架构与中转机制速查</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>技术机制名称</th>
+              <th>核心工作原理简析</th>
+              <th>消费者选型提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;">标准加密 TLS 伪装链路</td>
+              <td>将代理数据报文封装在标准网页加密传输层之内，与常规网页流量特征高度融合。</td>
+              <td>几乎全平台主流工具均可无缝读取，日常办公、查资料与开发拉库极为稳妥。</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">无状态现代极简传输（Reality 系列）</td>
+              <td>剔除多余握手协商开销，进一步强化在严格网络审查下的连接抗干扰韧性。</td>
+              <td>需保持桌面及移动客户端升级至近一年内的活跃内核版本方可识别参数。</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">基于拥塞控制的 UDP 传输</td>
+              <td>在跨洋高丢包或无线信号起伏环境下主动调整重传节奏，提升突发加载恢复力。</td>
+              <td>部分企业内网或校园局域网会对大规模 UDP 传输实施QoS限制，建议留存备用协议。</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">多线入口中转与跨境专线</td>
+              <td>先由国内优质多线接入机房汇聚，再走专用链路跨境跳转，避开公网海缆晚间拥堵。</td>
+              <td>部分高成本专用通道会在节点名标注非 1.0 倍率系数，使用前务必核实扣费规则。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

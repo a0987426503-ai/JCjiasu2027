@@ -1,0 +1,59 @@
+---
+import type { FaqItem } from '@/data/schemas';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  faqs: FaqItem[];
+}
+
+const {
+  title = '常见问题解答（FAQ）',
+  subtitle = '以下全部问答内容与页面结构化 FAQPage JSON-LD 逐条 1:1 严格对应。',
+  faqs,
+} = Astro.props;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<section class="section" aria-labelledby="faq-section-heading">
+  <div class="section-head">
+    <div>
+      <span class="section-kicker">Structured FAQ · 1:1 Verified</span>
+      <h2 id="faq-section-heading" class="section-title">{title}</h2>
+      <p class="section-desc">{subtitle}</p>
+    </div>
+    <span class="pill pill-indigo mono">共 {faqs.length} 条独立问答</span>
+  </div>
+
+  <div class="faq-list">
+    {
+      faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-summary">
+            <span>
+              <span class="mono" style="color:var(--ap-indigo);margin-right:0.45rem;">
+                Q{String(idx + 1).padStart(2, '0')}
+              </span>
+              <span data-faq-question>{item.question}</span>
+            </span>
+          </summary>
+          <div class="faq-answer" data-faq-answer>{item.answer}</div>
+        </details>
+      ))
+    }
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</section>

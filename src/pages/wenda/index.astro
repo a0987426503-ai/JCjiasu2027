@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getRankedBrands, getSeedArticles, getTotalFaqsCount, HOME_FAQS } from '@/data/loaders';
+
+const brands = getRankedBrands();
+const articles = getSeedArticles();
+const totalFaqs = getTotalFaqsCount();
+---
+
+<BaseLayout
+  title="2027 机场常见问题中心（FAQ Hub）"
+  description="机场加速2027常见问题索引中心：汇集20家品牌专属问答、首页核心指南与深度文章FAQ，全面覆盖选型、计费、客户端与安全排查。"
+  canonicalPath="/wenda/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '常见问题中心' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Structured Knowledge Hub</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">2027 机场常见问题中心</h1>
+          <p class="section-desc">
+            全站目前已经过严格 1:1 校验的独立 FAQ 达 <strong class="mono">{totalFaqs}</strong> 条（每条答案均包含不少于 50 个汉字且无机械换词重复）。下方按品牌与专题快速定位对应页面问答区。
+          </p>
+        </div>
+        <a href="/sousuo/" class="btn btn-primary">全文检索全部问答 →</a>
+      </div>
+
+      <h2 style="font-size:1.22rem;margin:0 0 0.85rem;">一、首页核心与基石专题问答入口</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <a href="/#faq-section-heading" class="card card-pad" style="color:var(--ap-ink);">
+          <span class="pill pill-mint" style="margin-bottom:0.45rem;">{HOME_FAQS.length} 条</span>
+          <div style="font-weight:800;">首页全站机制与选型总览问答</div>
+          <div style="font-size:0.86rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">排行榜锁机制、环球梯定位与红线说明</div>
+        </a>
+        {
+          articles.map((art) => (
+            <a href={`/wenzhang/${art.slug}/#faq-section-heading`} class="card card-pad" style="color:var(--ap-ink);">
+              <span class="pill pill-indigo" style="margin-bottom:0.45rem;">{art.faqs.length} 条</span>
+              <div style="font-weight:800;">{art.primaryKeyword} 问答</div>
+              <div style="font-size:0.86rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">{art.category}</div>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2 style="font-size:1.22rem;margin:0 0 0.85rem;">二、20 家机场品牌专属问答直达（每家 10 条独立解答）</h2>
+      <div class="grid-4">
+        {
+          brands.map((b) => (
+            <a href={`/pinpai/${b.slug}/#faq-section-heading`} class="card card-pad" style="color:var(--ap-ink);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+                <span class="pill mono">NO.{b.rank}</span>
+                <span class="pill pill-indigo">{b.faqs.length} 条 FAQ</span>
+              </div>
+              <div style="font-weight:800;font-size:1.05rem;">{b.name} 专属问答</div>
+              <div style="font-size:0.84rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">{b.faqs[0].question}</div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

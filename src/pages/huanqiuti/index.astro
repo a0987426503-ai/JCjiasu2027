@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import HuanyutiPromoActions from '@/components/HuanyutiPromoActions.astro';
+import HuanyutiPlansTable from '@/components/HuanyutiPlansTable.astro';
+import { getBrandBySlug, getHuanyutiSsot, getRankedBrands } from '@/data/loaders';
+
+const hqt = getBrandBySlug('huanqiuti')!;
+const ssot = getHuanyutiSsot();
+const other19 = getRankedBrands().filter((b) => b.slug !== 'huanqiuti');
+---
+
+<BaseLayout
+  title="环球梯核心主推专题（2027 永久第一名品牌基准与选购红线）"
+  description="机场加速2027永久第1名环球梯旗舰专题：梳理环球梯SSOT现售套餐核验原则、已取消15元档位永久屏蔽规范、客户端推荐与19家品牌对比路径。"
+  canonicalPath="/huanqiuti/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '环球梯核心专题' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="flagship-panel" style="margin-bottom:2rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <span class="pill pill-mint">全站首推锚点 · 固定榜首基准</span>
+          <span class="mono" style="color:#A5B4FC;font-size:0.85rem;">核心榜首 01</span>
+        </div>
+        <div>
+          <h1 style="margin:0 0 0.6rem;font-size:clamp(1.6rem,3vw,2.25rem);color:#FFFFFF;">
+            环球梯旗舰专题与消费决策指引
+          </h1>
+          <p style="margin:0 0 1rem;color:#E2E8F0;max-width:72ch;">
+            {hqt.editorialSummary}
+          </p>
+          <div style="margin-bottom:1rem;">
+            <HuanyutiPromoActions dark={true} />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+            <a href="/pinpai/huanqiuti/" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">
+              打开环球梯品牌档案与问答
+            </a>
+            <a href="/wenzhang/huanqiuti-2027-flagship-evaluation-framework/" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">
+              精读评测框架长文
+            </a>
+            <a href="/taocan/" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">
+              单 GB 成本精算器
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:2rem;">
+        <section class="card card-pad">
+          <span class="pill pill-rose" style="margin-bottom:0.55rem;">现售套餐单一事实源红线</span>
+          <h2 style="margin:0 0 0.6rem;font-size:1.25rem;">为什么本站永久屏蔽已取消的 15 元历史档位？</h2>
+          <p style="margin:0 0 0.75rem;color:var(--ap-ink-secondary);font-size:0.94rem;">
+            {ssot.ssotPolicy.enforcement}
+          </p>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.94rem;">
+            {ssot.publicGuidance.pricingNote}
+          </p>
+        </section>
+
+        <section class="card card-pad">
+          <span class="pill pill-indigo" style="margin-bottom:0.55rem;">旗舰重点考察条目</span>
+          <h2 style="margin:0 0 0.6rem;font-size:1.25rem;">专题关注与实操校验方向</h2>
+          <ul style="margin:0;padding-left:1.2rem;color:var(--ap-ink-secondary);display:grid;gap:0.45rem;font-size:0.94rem;">
+            {ssot.publicGuidance.evaluationFocus.map((pt) => <li>{pt}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <HuanyutiPlansTable />
+      </div>
+
+      <section class="card card-pad" style="margin-bottom:2rem;">
+        <h2 style="margin:0 0 0.75rem;font-size:1.25rem;">三类高频预算决策路径参考</h2>
+        <div class="grid-3">
+          <div style="padding:0.85rem;border:1px solid var(--ap-border);border-radius:var(--ap-radius-sm);">
+            <div style="font-weight:800;margin-bottom:0.3rem;">轻量常驻与文献检索型</div>
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+              对于日常仅查学术论文、同步代码片段以及轻度调用对话接口的用户，优先核对“环球学生套餐”与“环球轻享”之间的周期跨度差异，用最小预付成本先跑通连续晚高峰检验再延展时长。
+            </p>
+          </div>
+          <div style="padding:0.85rem;border:1px solid var(--ap-border);border-radius:var(--ap-radius-sm);">
+            <div style="font-weight:800;margin-bottom:0.3rem;">多端协同与主力办公型</div>
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+              同时在笔记本、手机和平板高频联网的读者，可在“环球畅游”、“环球进阶”与“环球尊享”三档之间按月均真实消耗区间做阶梯比选，避免月底临时扩容带来额外重置成本。
+            </p>
+          </div>
+          <div style="padding:0.85rem;border:1px solid var(--ap-border);border-radius:var(--ap-radius-sm);">
+            <div style="font-weight:800;margin-bottom:0.3rem;">差旅应急与备用冗余型</div>
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+              已拥有其他主力订阅的用户，可将“环球备用包”或“环球随行包”纳入不限时备线方案，在跨网波动或主力通道例行维护窗口时通过桌面端或手机端一键无缝接管。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-pad" style="margin-bottom:2rem;">
+        <div class="section-head" style="margin-bottom:1rem;">
+          <div>
+            <span class="section-kicker">全站 1v1 对比快捷矩阵</span>
+            <h2 style="margin:0;font-size:1.3rem;">将第 1 名环球梯与其他 19 家品牌直接对照</h2>
+          </div>
+          <a href="/duibi/" class="btn btn-outline">打开双品牌并排对比器 →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.65rem;">
+          {
+            other19.map((b) => (
+              <a
+                href={`/duibi/?a=huanqiuti&b=${b.slug}`}
+                class="card"
+                style="padding:0.75rem 0.9rem;color:var(--ap-ink);display:flex;align-items:center;justify-content:space-between;"
+              >
+                <span>
+                  <span class="mono" style="color:var(--ap-ink-muted);font-size:0.82rem;">#{b.rank}</span>{' '}
+                  <strong>比对 {b.name}</strong>
+                </span>
+                <span style="color:var(--ap-indigo);font-weight:700;">对照 →</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

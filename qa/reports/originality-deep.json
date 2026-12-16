@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-16T15:30:28.203Z",
+  "corpusPages": 435,
+  "builtPagesChecked": 237,
+  "plannedTitlesChecked": 200,
+  "metrics": {
+    "siteWide8GramOverlapPct": 2.25,
+    "pagesOver5Pct8Gram": 0,
+    "maxTitleDicePct": 59.09,
+    "titleHighSimAlerts": [],
+    "planTitleHighSimAlerts": [],
+    "maxParagraphDicePct": 66.67,
+    "paragraphHighSimAlerts": [],
+    "maxDocTfIdfCosinePct": 26.45,
+    "maxHeadingOutlineJaccardPct": 37.5,
+    "headingStructureAlerts": [],
+    "maxFaqQuestionDicePct": 66.67,
+    "faqQuestionHighSimAlerts": [],
+    "maxFaqAnswerDicePct": 48.8,
+    "faqAnswerHighSimAlerts": [],
+    "tableConclusionAlerts": [],
+    "mechanicalWordSwapAlerts": []
+  },
+  "deepPassed": true,
+  "topSemanticDocs": [
+    {
+      "page": "/wenzhang/",
+      "maxTfIdfCosinePct": 26.45,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/"
+    },
+    {
+      "page": "/",
+      "maxTfIdfCosinePct": 26.09,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/"
+    },
+    {
+      "page": "/ceping/",
+      "maxTfIdfCosinePct": 24.41,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/"
+    },
+    {
+      "page": "/yinsi/",
+      "maxTfIdfCosinePct": 22.1,
+      "nearestHistoricalDoc": "jichangcc2027:/privacy/"
+    },
+    {
+      "page": "/wenzhang/mihomo-script-merge-custom-rules-2027/",
+      "maxTfIdfCosinePct": 18.95,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/clash-verge-override-script-rules-2027/"
+    },
+    {
+      "page": "/wenzhang/clash-verge-rev-macos-apple-silicon-2027/",
+      "maxTfIdfCosinePct": 17.88,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/macos-surge-stash-clash-verge-2027/"
+    },
+    {
+      "page": "/wenzhang/multi-ai-platform-split-rule-group-2027/",
+      "maxTfIdfCosinePct": 17.26,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/clash-verge-override-script-rules-2027/"
+    },
+    {
+      "page": "/wenzhang/browser-webrtc-fingerprint-leak-check-2027/",
+      "maxTfIdfCosinePct": 16.27,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/webrtc-ip-leak-browser-privacy-2027/"
+    },
+    {
+      "page": "/wenzhang/shanyue-vs-jilianyun-2027/",
+      "maxTfIdfCosinePct": 15.74,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/shanyue-vs-jilian-2027/"
+    },
+    {
+      "page": "/pinpai/dalaoyun/",
+      "maxTfIdfCosinePct": 15.64,
+      "nearestHistoricalDoc": "tizijiasu2027:/airports/dalaoyun/"
+    },
+    {
+      "page": "/wenzhang/yunjixiexian-vs-shandianshu-2027/",
+      "maxTfIdfCosinePct": 15.63,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/yunjixiexian-vs-shandianshu-2027/"
+    },
+    {
+      "page": "/wenzhang/academic-research-google-scholar-workflow-2027/",
+      "maxTfIdfCosinePct": 15.24,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/huanqiuti-team-academic-research-2027/"
+    },
+    {
+      "page": "/taocan/",
+      "maxTfIdfCosinePct": 15.22,
+      "nearestHistoricalDoc": "tizijiasu2027:/plans/"
+    },
+    {
+      "page": "/wenzhang/jilianyun-vs-guangsuyun-2027/",
+      "maxTfIdfCosinePct": 15.13,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/jilian-vs-guangsuyun-2027/"
+    },
+    {
+      "page": "/wenzhang/tier-10-to-20-brands-directory-2027/",
+      "maxTfIdfCosinePct": 14.98,
+      "nearestHistoricalDoc": "tizijiasu2027:/articles/2027-20-airports-comprehensive-strength-review/"
+    }
+  ]
+}

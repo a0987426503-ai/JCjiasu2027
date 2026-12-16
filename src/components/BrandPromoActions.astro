@@ -1,0 +1,115 @@
+---
+import type { RankedBrand } from '@/data/loaders';
+
+interface Props {
+  brand: RankedBrand;
+  dark?: boolean;
+  compact?: boolean;
+}
+
+const { brand, dark = false, compact = false } = Astro.props;
+const { affiliateUrl, officialUrl, couponCode, name, slug } = brand;
+---
+
+<div style="display:grid;gap:0.55rem;">
+  <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+    {
+      affiliateUrl && (
+        <a
+          href={affiliateUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="btn btn-mint"
+          data-brand-affiliate-link={slug}
+          data-huanyuti-affiliate-link={slug === 'huanqiuti' ? true : undefined}
+        >
+          前往{name}注册通道 ↗
+        </a>
+      )
+    }
+    {
+      officialUrl && (
+        <a
+          href={officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+          style={
+            dark
+              ? 'background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.32);'
+              : undefined
+          }
+        >
+          官网主域 ↗
+        </a>
+      )
+    }
+    {
+      couponCode && (
+        <button
+          type="button"
+          class="btn btn-outline copy-coupon-btn"
+          data-coupon={couponCode}
+          style={
+            dark
+              ? 'background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.32);'
+              : undefined
+          }
+        >
+          <span>折扣码</span>
+          <strong class="mono">{couponCode}</strong>
+          <span class="copy-coupon-status" style="font-size:0.8rem;opacity:0.9;">· 复制</span>
+        </button>
+      )
+    }
+  </div>
+  {
+    !compact && affiliateUrl && (
+      <div style={`font-size:0.8rem;${dark ? 'color:#CBD5E1;' : 'color:var(--ap-ink-muted);'}`}>
+        含推广链接，通过链接注册可能为本站带来佣金。{couponCode ? ' 结算实际折后金额请以官网结账面板为准。' : ' 限时优惠活动以官网控制面板实时公告为准。'}
+      </div>
+    )
+  }
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__apCouponBound) return;
+    window.__apCouponBound = true;
+    document.addEventListener('click', async (ev) => {
+      const btn = ev.target?.closest?.('.copy-coupon-btn');
+      if (!btn) return;
+      const code = btn.getAttribute('data-coupon');
+      const statusEl = btn.querySelector('.copy-coupon-status');
+      if (!code || !statusEl) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {
+          copied = false;
+        }
+      }
+      statusEl.textContent = copied ? '· 已复制' : `· 请手填 ${code}`;
+      setTimeout(() => {
+        statusEl.textContent = '· 复制';
+      }, 2600);
+    });
+  })();
+</script>

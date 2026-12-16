@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockedAt": "2026-12-16T09:57:46.717Z",
+  "immutable": true,
+  "note": "All pages read exclusively from this persisted ranking lock file. Never re-randomize at runtime or build time.",
+  "rankings": [
+    {
+      "rank": 1,
+      "slug": "huanqiuti",
+      "name": "环球梯",
+      "rule": "fixed_rank_1",
+      "tierLabel": "核心首推第 1 名"
+    },
+    {
+      "rank": 2,
+      "slug": "dalaoyun",
+      "name": "大佬云",
+      "rule": "fixed_rank_2",
+      "tierLabel": "固定前三甲"
+    },
+    {
+      "rank": 3,
+      "slug": "yunjixiexian",
+      "name": "云界线",
+      "rule": "fixed_rank_3",
+      "tierLabel": "固定前三甲"
+    },
+    {
+      "rank": 4,
+      "slug": "liulianyun",
+      "name": "榴莲云",
+      "rule": "persisted_random_4_to_6",
+      "tierLabel": "4–6 名强推序列"
+    },
+    {
+      "rank": 5,
+      "slug": "shandianshu",
+      "name": "闪电鼠",
+      "rule": "persisted_random_4_to_6",
+      "tierLabel": "4–6 名强推序列"
+    },
+    {
+      "rank": 6,
+      "slug": "shenxingjiasu",
+      "name": "神行加速",
+      "rule": "persisted_random_4_to_6",
+      "tierLabel": "4–6 名强推序列"
+    },
+    {
+      "rank": 7,
+      "slug": "shanyue",
+      "name": "闪跃",
+      "rule": "fixed_rank_7",
+      "tierLabel": "固定第 7 名"
+    },
+    {
+      "rank": 8,
+      "slug": "jilianyun",
+      "name": "极连云",
+      "rule": "fixed_rank_8",
+      "tierLabel": "固定第 8 名"
+    },
+    {
+      "rank": 9,
+      "slug": "guangsuyun",
+      "name": "光速云",
+      "rule": "fixed_rank_9",
+      "tierLabel": "固定第 9 名"
+    },
+    {
+      "rank": 10,
+      "slug": "guangnianti",
+      "name": "光年梯",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 11,
+      "slug": "tiziyun",
+      "name": "梯子云",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 12,
+      "slug": "kexinyun",
+      "name": "可信云",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 13,
+      "slug": "langwang",
+      "name": "浪网",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 14,
+      "slug": "muguangjiasu",
+      "name": "暮光加速",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 15,
+      "slug": "kuaili",
+      "name": "快狸",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 16,
+      "slug": "bianyuanjiedian",
+      "name": "边缘节点",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 17,
+      "slug": "feiv",
+      "name": "飞V",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 18,
+      "slug": "sujie",
+      "name": "速界",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 19,
+      "slug": "yinxingren",
+      "name": "隐形人",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    },
+    {
+      "rank": 20,
+      "slug": "lingdongyun",
+      "name": "灵动云",
+      "rule": "persisted_random_10_to_20",
+      "tierLabel": "10–20 名档案序列"
+    }
+  ]
+}

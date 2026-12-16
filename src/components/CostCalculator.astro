@@ -1,0 +1,128 @@
+---
+---
+
+<section class="card card-pad" aria-labelledby="calc-heading">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:1rem;">
+    <div>
+      <span class="section-kicker">Local Client-Side Tool · 零数据上传</span>
+      <h2 id="calc-heading" style="margin:0;font-size:1.35rem;">2027 机场套餐真实单 GB 成本精算器</h2>
+    </div>
+    <span class="pill pill-indigo">四要素含倍率公式</span>
+  </div>
+
+  <p style="margin:0 0 1.15rem;color:var(--ap-ink-secondary);font-size:0.93rem;">
+    请直接输入某品牌官方控制台实时展示的标价、周期月数、标称流量与常用节点倍率（如 1x 或 2x），立即核算包含支付通道费在内的真实每 GB 成本。
+  </p>
+
+  <div class="grid-3" style="margin-bottom:1.15rem;">
+    <label style="display:grid;gap:0.35rem;font-size:0.86rem;font-weight:700;">
+      <span>套餐总价（人民币元）</span>
+      <input id="calc-price" type="number" min="1" step="0.1" value="30" class="calc-input" />
+    </label>
+    <label style="display:grid;gap:0.35rem;font-size:0.86rem;font-weight:700;">
+      <span>计费周期（月，按量不限时填 1）</span>
+      <input id="calc-months" type="number" min="1" step="1" value="1" class="calc-input" />
+    </label>
+    <label style="display:grid;gap:0.35rem;font-size:0.86rem;font-weight:700;">
+      <span>单周期标称流量（GB）</span>
+      <input id="calc-gb" type="number" min="1" step="1" value="100" class="calc-input" />
+    </label>
+    <label style="display:grid;gap:0.35rem;font-size:0.86rem;font-weight:700;">
+      <span>常用主力节点平均倍率（x）</span>
+      <input id="calc-mult" type="number" min="0.1" step="0.1" value="1.0" class="calc-input" />
+    </label>
+    <label style="display:grid;gap:0.35rem;font-size:0.86rem;font-weight:700;">
+      <span>支付通道附加手续费（%）</span>
+      <input id="calc-fee" type="number" min="0" max="30" step="0.5" value="0" class="calc-input" />
+    </label>
+    <div style="display:flex;align-items:flex-end;">
+      <button id="calc-reset" type="button" class="btn btn-outline" style="width:100%;">重置示例参数</button>
+    </div>
+  </div>
+
+  <div class="grid-4" style="padding:1rem;background:var(--ap-canvas);border-radius:var(--ap-radius-sm);border:1px solid var(--ap-border);">
+    <div>
+      <div class="metric-label">实付含费总额</div>
+      <div id="res-total" class="metric-val mono">¥30.00</div>
+    </div>
+    <div>
+      <div class="metric-label">折合月均支出</div>
+      <div id="res-monthly" class="metric-val mono">¥30.00/月</div>
+    </div>
+    <div>
+      <div class="metric-label">倍率折算有效总流量</div>
+      <div id="res-eff-gb" class="metric-val mono">100.0 GB</div>
+    </div>
+    <div>
+      <div class="metric-label">真实单 GB 成本</div>
+      <div id="res-per-gb" class="metric-val mono" style="color:var(--ap-indigo);">¥0.300/GB</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-input {
+    width: 100%;
+    padding: 0.58rem 0.75rem;
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--ap-radius-sm);
+    font-family: var(--ap-font-mono);
+    font-size: 0.95rem;
+    color: var(--ap-ink);
+    background: var(--ap-surface);
+  }
+  .calc-input:focus {
+    outline: 2px solid var(--ap-indigo-soft);
+    border-color: var(--ap-indigo);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const priceEl = document.getElementById('calc-price');
+    const monthsEl = document.getElementById('calc-months');
+    const gbEl = document.getElementById('calc-gb');
+    const multEl = document.getElementById('calc-mult');
+    const feeEl = document.getElementById('calc-fee');
+    const resetEl = document.getElementById('calc-reset');
+
+    const resTotal = document.getElementById('res-total');
+    const resMonthly = document.getElementById('res-monthly');
+    const resEffGb = document.getElementById('res-eff-gb');
+    const resPerGb = document.getElementById('res-per-gb');
+
+    function compute() {
+      const price = Math.max(0, Number(priceEl?.value || 0));
+      const months = Math.max(1, Number(monthsEl?.value || 1));
+      const gb = Math.max(1, Number(gbEl?.value || 1));
+      const mult = Math.max(0.1, Number(multEl?.value || 1));
+      const fee = Math.max(0, Number(feeEl?.value || 0));
+
+      const realTotal = price * (1 + fee / 100);
+      const monthly = realTotal / months;
+      const totalNominalGb = gb * months;
+      const effGb = totalNominalGb / mult;
+      const perGb = effGb > 0 ? realTotal / effGb : 0;
+
+      if (resTotal) resTotal.textContent = `¥${realTotal.toFixed(2)}`;
+      if (resMonthly) resMonthly.textContent = `¥${monthly.toFixed(2)}/月`;
+      if (resEffGb) resEffGb.textContent = `${effGb.toFixed(1)} GB`;
+      if (resPerGb) resPerGb.textContent = `¥${perGb.toFixed(3)}/GB`;
+    }
+
+    [priceEl, monthsEl, gbEl, multEl, feeEl].forEach((el) => {
+      el?.addEventListener('input', compute);
+    });
+
+    resetEl?.addEventListener('click', () => {
+      if (priceEl) priceEl.value = '30';
+      if (monthsEl) monthsEl.value = '1';
+      if (gbEl) gbEl.value = '100';
+      if (multEl) multEl.value = '1.0';
+      if (feeEl) feeEl.value = '0';
+      compute();
+    });
+
+    compute();
+  })();
+</script>

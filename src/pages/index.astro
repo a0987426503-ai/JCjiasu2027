@@ -1,0 +1,303 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandCard from '@/components/BrandCard.astro';
+import FaqBlock from '@/components/FaqBlock.astro';
+import HuanyutiPromoActions from '@/components/HuanyutiPromoActions.astro';
+import {
+  getHuanyutiSsot,
+  getRankedBrands,
+  getSeedArticles,
+  HOME_FAQS,
+  getTotalFaqsCount,
+} from '@/data/loaders';
+import { SITE } from '@/data/site';
+
+const brands = getRankedBrands();
+const flagship = brands[0];
+const hqtSsot = getHuanyutiSsot();
+const top6 = brands.slice(0, 6);
+const top9 = brands.slice(0, 9);
+const seedArticles = getSeedArticles();
+const totalFaqs = getTotalFaqsCount();
+---
+
+<BaseLayout
+  title="2027 中文机场推荐排行榜、环球梯核心评测与套餐比价门户"
+  description={SITE.description}
+  canonicalPath="/"
+>
+  <section class="hero-lab">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill pill-indigo">2027 独立机场推荐与消费决策实验室</span>
+        <h1 class="hero-h1">让每一次机场选购，都建立在清晰榜单与可核验逻辑之上</h1>
+        <p class="hero-lead">
+          <strong>机场加速2027</strong>（jichangjiasu2027.homes）聚焦 20 家精选机场固定排行榜、永久第 1 名<strong>环球梯</strong>深度解析、套餐单 GB 真实成本精算与开源客户端实操指南，拒绝虚构跑分与过时旧价误导。
+        </p>
+
+        <div class="hero-actions">
+          <a href="/paihangbang/" class="btn btn-primary">查看 2027 完整排行榜</a>
+          <a href="/huanqiuti/" class="btn btn-mint">第 1 名：环球梯旗舰专题</a>
+          <a href="/taocan/" class="btn btn-outline">单 GB 成本精算器</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <div class="metric-val mono">20 家</div>
+            <div class="metric-label">现役核心机场品牌档案</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val mono">{totalFaqs} 条</div>
+            <div class="metric-label">全站首期已上线 1:1 FAQ</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val mono">200 篇</div>
+            <div class="metric-label">全站规划矩阵（分批上线）</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="flagship-panel" aria-label="第1名核心主推品牌">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.8rem;">
+            <span class="pill pill-mint">全站永久第 1 名 · 核心主推</span>
+            <span class="mono" style="font-size:0.82rem;color:#A5B4FC;">头号参照基准</span>
+          </div>
+          <h2 style="margin:0 0 0.5rem;font-size:1.6rem;color:#FFFFFF;">{flagship.name}</h2>
+          <p style="margin:0 0 0.9rem;color:#CBD5E1;font-size:0.94rem;">{flagship.tagline}</p>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.5rem;margin-bottom:0.9rem;">
+            <div style="padding:0.55rem 0.65rem;border-radius:8px;background:rgba(255,255,255,0.08);">
+              <div class="mono" style="font-weight:800;color:#34D399;">¥{hqtSsot.summaryMetrics.minMonthlyCny}/{hqtSsot.summaryMetrics.minMonthlyTrafficGb}GB</div>
+              <div style="font-size:0.74rem;color:#CBD5E1;">最低月付（归档参考）</div>
+            </div>
+            <div style="padding:0.55rem 0.65rem;border-radius:8px;background:rgba(255,255,255,0.08);">
+              <div class="mono" style="font-weight:800;color:#fff;">¥{hqtSsot.summaryMetrics.studentAnnualCny}/年</div>
+              <div style="font-size:0.74rem;color:#CBD5E1;">学生套餐（{hqtSsot.summaryMetrics.studentMonthlyResetGb}GB/月）</div>
+            </div>
+            <div style="padding:0.55rem 0.65rem;border-radius:8px;background:rgba(255,255,255,0.08);">
+              <div class="mono" style="font-weight:800;color:#A5B4FC;">{hqtSsot.activePlans.length} 档</div>
+              <div style="font-size:0.74rem;color:#CBD5E1;">周期 + 按量不限时</div>
+            </div>
+          </div>
+          <ul class="flagship-list">
+            <li>作为全站对比标尺，优先建设独立档案、10 档参考方案解析与 19 家横向对比矩阵。</li>
+            <li>永久剔除已取消的 15 元历史档位；现有 10 档参考数据保留 2026-12-16 归档来源标注。</li>
+            <li>桌面与移动终端均可顺畅加载托管订阅，兼顾日常网页检索、代码同步及多设备切换。</li>
+          </ul>
+        </div>
+        <div style="display:grid;gap:0.65rem;padding-top:0.5rem;">
+          <HuanyutiPromoActions dark={true} />
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <a href="/huanqiuti/" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">
+              进入环球梯旗舰专题
+            </a>
+            <a href="/pinpai/huanqiuti/" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">
+              10 档套餐与 10 条问答
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Locked Ranking Snapshot · 统一数据源</span>
+          <h2 class="section-title">2027 机场推荐固定排行榜（前 9 强核心序列）</h2>
+          <p class="section-desc">
+            全站严格读取同一份持久化排名锁定文件：第 1–3 名固定环球梯、大佬云、云界线；第 4–6 名持久化锁定榴莲云、闪电鼠、神行加速；第 7–9 名固定闪跃、极连云、光速云。
+          </p>
+        </div>
+        <a href="/paihangbang/" class="btn btn-outline">查看全部 20 家总榜 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>榜位</th>
+              <th>机场品牌</th>
+              <th>梯队属性</th>
+              <th>核心定位与参考口径</th>
+              <th>重点适用场景</th>
+              <th>直达与档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              top9.map((b) => {
+                const monthly = b.activePlans.filter((p) => p.billingCycle === 'monthly');
+                const entry = monthly.length
+                  ? monthly.reduce((x, y) => (x.priceCny <= y.priceCny ? x : y))
+                  : b.activePlans[0] || null;
+                return (
+                  <tr class={b.rank === 1 ? 'is-rank-1' : undefined}>
+                    <td class="mono" style="font-weight:800;">
+                      #{String(b.rank).padStart(2, '0')}
+                    </td>
+                    <td style="font-weight:700;white-space:nowrap;">
+                      <a href={`/pinpai/${b.slug}/`} style="color:var(--ap-ink);">
+                        {b.name}
+                      </a>
+                      {b.rank === 1 && <span class="pill pill-mint" style="margin-left:0.4rem;">主推</span>}
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <span class:list={['pill', b.rank <= 3 ? 'pill-indigo' : '']}>{b.tierLabel}</span>
+                    </td>
+                    <td style="color:var(--ap-ink-secondary);min-width:240px;">
+                      <div>{b.tagline}</div>
+                      {entry && (
+                        <div class="mono" style="font-size:0.79rem;color:var(--ap-indigo);font-weight:700;margin-top:0.25rem;">
+                          {b.activePlans.length} 档 · {entry.billingCycle === 'monthly' ? '月付' : '年付'} ¥{entry.priceCny}/{entry.trafficGb}GB 起
+                          {b.couponCode ? ` · 码 ${b.couponCode}` : ''}
+                          {b.lineType ? ` · ${b.lineType}` : ''}
+                        </div>
+                      )}
+                    </td>
+                    <td style="min-width:190px;">
+                      <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                        {b.recommendedScenarios.map((s) => (
+                          <span class="pill" style="font-size:0.74rem;">{s}</span>
+                        ))}
+                      </div>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <div style="display:flex;gap:0.5rem;align-items:center;">
+                        <a href={`/pinpai/${b.slug}/`} style="font-weight:700;">
+                          详页档案 →
+                        </a>
+                        {b.affiliateUrl && (
+                          <a
+                            href={b.affiliateUrl}
+                            target="_blank"
+                            rel="nofollow sponsored noopener noreferrer"
+                            class="pill pill-mint"
+                          >
+                            注册入口 ↗
+                          </a>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:0.65rem;font-size:0.82rem;color:var(--ap-ink-muted);">
+        注：含推广链接，通过链接注册可能为本站带来佣金。上表资费为 2026-12-16 归档参考口径，实际结算与实时折扣请以各品牌控制台为准。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--ap-surface);border-top:1px solid var(--ap-border);border-bottom:1px solid var(--ap-border);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Top 6 Priority Profiles</span>
+          <h2 class="section-title">核心优选六强品牌直达卡片</h2>
+          <p class="section-desc">每家品牌均配有独立评测关注点、客户端适配建议、下单检查清单与 10 条专属问答。</p>
+        </div>
+        <a href="/pinpai/" class="btn btn-outline">浏览全部 20 家品牌库 →</a>
+      </div>
+
+      <div class="grid-3">
+        {top6.map((b) => <BrandCard brand={b} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Decision Workbench</span>
+          <h2 class="section-title">选型决策四大实用核心工具</h2>
+          <p class="section-desc">从品牌比较、单 GB 算账、客户端导入到常见问题排查，一站式覆盖购买前后全流程。</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <a href="/duibi/" class="card card-pad" style="color:inherit;">
+          <span class="pill pill-indigo" style="margin-bottom:0.65rem;">1v1 对比</span>
+          <h3 style="margin:0 0 0.4rem;font-size:1.1rem;">20 家机场横向对比</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            任选两家品牌并排对比榜单梯队、适用场景、客户端指南与主备分工策略。
+          </p>
+        </a>
+        <a href="/taocan/" class="card card-pad" style="color:inherit;">
+          <span class="pill pill-mint" style="margin-bottom:0.65rem;">算账工具</span>
+          <h3 style="margin:0 0 0.4rem;font-size:1.1rem;">单 GB 成本精算器</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            带入月付或年付标价、节点倍率与通道手续费，一眼看清真实每 GB 单价。
+          </p>
+        </a>
+        <a href="/jiaocheng/" class="card card-pad" style="color:inherit;">
+          <span class="pill" style="margin-bottom:0.65rem;">开源教程</span>
+          <h3 style="margin:0 0 0.4rem;font-size:1.1rem;">客户端与协议百科</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            Clash Verge Rev、sing-box、Shadowrocket 配置方法与订阅防泄露规范。
+          </p>
+        </a>
+        <a href="/sousuo/" class="card card-pad" style="color:inherit;">
+          <span class="pill pill-amber" style="margin-bottom:0.65rem;">全文检索</span>
+          <h3 style="margin:0 0 0.4rem;font-size:1.1rem;">站内即时搜索中心</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            本地静态全文索引直达全部品牌档案、原创文章章节与数百条 FAQ 解答。
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--ap-surface);border-top:1px solid var(--ap-border);border-bottom:1px solid var(--ap-border);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Foundational Articles · 首期基石深度稿</span>
+          <h2 class="section-title">精选评测框架、算价模型与客户端必读</h2>
+          <p class="section-desc">全站 200 篇选题矩阵已完成规划并按批次高质量推进，以下为首期上线的核心方法论与教程长文。</p>
+        </div>
+        <a href="/wenzhang/" class="btn btn-outline">文章中心与 200 篇规划 →</a>
+      </div>
+
+      <div class="grid-2">
+        {
+          seedArticles.map((art) => (
+            <article class="card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.8rem;">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.55rem;">
+                  <span class="pill pill-indigo">{art.category}</span>
+                  <span class="mono" style="font-size:0.8rem;color:var(--ap-ink-muted);">{art.publishedAt}</span>
+                </div>
+                <h3 style="margin:0 0 0.45rem;font-size:1.14rem;">
+                  <a href={`/wenzhang/${art.slug}/`} style="color:var(--ap-ink);">
+                    {art.title}
+                  </a>
+                </h3>
+                <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">{art.description}</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.65rem;border-top:1px solid var(--ap-border);">
+                <span class="pill">{art.faqs.length} 条独立 FAQ</span>
+                <a href={`/wenzhang/${art.slug}/`} style="font-weight:700;font-size:0.9rem;">
+                  阅读全文 →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <FaqBlock
+      title="首页核心常见问题解答（机场加速2027）"
+      subtitle="梳理机场排名机制、第 1 名环球梯定位、价格核验准则与客户端入门必知。"
+      faqs={HOME_FAQS}
+    />
+  </div>
+</BaseLayout>

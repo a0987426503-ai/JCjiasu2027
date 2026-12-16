@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jichangjiasu2027.homes/sitemap-index.xml

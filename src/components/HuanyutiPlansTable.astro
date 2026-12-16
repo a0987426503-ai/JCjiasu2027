@@ -1,0 +1,8 @@
+---
+import BrandPlansTable from './BrandPlansTable.astro';
+import { getBrandBySlug } from '@/data/loaders';
+
+const hqt = getBrandBySlug('huanqiuti')!;
+---
+
+<BrandPlansTable brand={hqt} headingId="hqt-plans-heading" />

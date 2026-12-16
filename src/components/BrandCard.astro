@@ -1,0 +1,86 @@
+---
+import type { RankedBrand } from '@/data/loaders';
+
+interface Props {
+  brand: RankedBrand;
+  compact?: boolean;
+}
+
+const { brand, compact = false } = Astro.props;
+const monthlyPlans = brand.activePlans.filter((p) => p.billingCycle === 'monthly');
+const entryPlan = monthlyPlans.length
+  ? monthlyPlans.reduce((a, b) => (a.priceCny <= b.priceCny ? a : b))
+  : brand.activePlans[0] || null;
+---
+
+<article class="card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.9rem;">
+  <div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.65rem;">
+      <span class:list={['pill mono', brand.rank === 1 ? 'pill-mint' : brand.rank <= 3 ? 'pill-indigo' : '']}>
+        NO.{String(brand.rank).padStart(2, '0')}
+      </span>
+      <span class="pill">{brand.tierLabel}</span>
+    </div>
+
+    <h3 style="margin:0 0 0.35rem;font-size:1.18rem;">
+      <a href={`/pinpai/${brand.slug}/`} style="color:var(--ap-ink);">
+        {brand.name}
+      </a>
+    </h3>
+    <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">{brand.tagline}</p>
+
+    {
+      entryPlan && (
+        <div style="margin-top:0.7rem;padding:0.55rem 0.7rem;border-radius:var(--ap-radius-sm);background:var(--ap-canvas);border:1px solid var(--ap-border);font-size:0.83rem;">
+          <div class="mono" style="font-weight:700;color:var(--ap-indigo);">
+            {brand.activePlans.length} 档 · {entryPlan.billingCycle === 'monthly' ? '月付' : '年付'} ¥{entryPlan.priceCny}/{entryPlan.trafficGb}GB 起
+            {brand.couponCode ? ` · 码 ${brand.couponCode}` : ''}
+          </div>
+          <div style="color:var(--ap-ink-muted);font-size:0.75rem;margin-top:0.15rem;">
+            {brand.lineType || '专线'}{brand.protocols?.length ? ` · ${brand.protocols.join('/')}` : ''}（2026-12-16 归档口径）
+          </div>
+        </div>
+      )
+    }
+
+    {
+      !compact && (
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.75rem;">
+          {brand.recommendedScenarios.map((sc) => (
+            <span class="pill" style="font-size:0.74rem;font-weight:600;">
+              {sc}
+            </span>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <div style="display:grid;gap:0.45rem;padding-top:0.7rem;border-top:1px solid var(--ap-border);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+      <a href={`/pinpai/${brand.slug}/`} class="btn btn-outline" style="padding:0.42rem 0.85rem;font-size:0.84rem;">
+        档案与 {brand.faqs.length} 问答
+      </a>
+      {
+        brand.affiliateUrl && (
+          <a
+            href={brand.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="btn btn-mint"
+            style="padding:0.42rem 0.85rem;font-size:0.84rem;"
+          >
+            前往注册 ↗
+          </a>
+        )
+      }
+    </div>
+    {
+      brand.affiliateUrl && (
+        <div style="font-size:0.73rem;color:var(--ap-ink-muted);">
+          含推广链接，通过链接注册可能为本站带来佣金。
+        </div>
+      )
+    }
+  </div>
+</article>

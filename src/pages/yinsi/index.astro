@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="隐私政策与零追踪承诺"
+  description="机场加速2027（jichangjiasu2027.homes）隐私政策：纯静态网页架构、无第三方追踪分析、本地计算器与本地全文检索零数据上传。"
+  canonicalPath="/yinsi/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+
+  <section class="section-tight">
+    <div class="container prose">
+      <span class="pill pill-mint" style="margin-bottom:0.65rem;">Privacy Policy · Zero Tracking</span>
+      <h1 style="margin:0 0 1rem;font-size:clamp(1.55rem,2.8vw,2.15rem);">隐私政策与数据零追踪说明</h1>
+      <p>
+        机场加速2027高度重视访客的个人浏览隐私。本站点完全由静态 HTML/CSS/JavaScript 构建，不设后台用户登录系统，也不建立个人浏览画像数据库。
+      </p>
+      <h2>一、不采集的数据类型</h2>
+      <ul>
+        <li>本站不安装第三方广告跟踪像素、跨站营销 Cookie 或用户行为录屏脚本。</li>
+        <li>本站<a href="/taocan/">单 GB 成本精算计算器</a>、<a href="/duibi/">横向对比选择器</a>以及<a href="/sousuo/">Pagefind 站内搜索</a>均完全在您的本地浏览器内存中执行运算，任何输入的搜索关键词或算价数值均不会回传至服务器。</li>
+      </ul>
+      <h2>二、外部链接跳转提示</h2>
+      <p>
+        当您点击前往外部第三方品牌官网控制台时，您的访问将受到目标网站自身隐私政策与 Cookie 规范管辖。建议您在外部平台注册时使用独立的电子邮箱与随机高强度密码。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

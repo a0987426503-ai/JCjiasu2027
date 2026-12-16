@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getRankedBrands } from '@/data/loaders';
+import historical23 from '@/data/historical-23.json';
+
+const brands = getRankedBrands();
+const tier46 = brands.slice(3, 6);
+const tier79 = brands.slice(6, 9);
+const tier1020 = brands.slice(9);
+---
+
+<BaseLayout
+  title="2027 中文机场推荐总排行榜（20家固定锁定序列）"
+  description="机场加速2027全站唯一持久化机场排行榜：永久第1名环球梯、第2名大佬云、第3名云界线，4-6名强推队列，7-9名固定席位及10-20名完整档案。"
+  canonicalPath="/paihangbang/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '2027 机场推荐排行榜' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="answer-first-box" style="margin-bottom:1.5rem;">
+        <span class="pill pill-indigo" style="margin-bottom:0.5rem;">全站单一排名数据源 · 永久锁定不洗牌</span>
+        <h1 style="margin:0 0 0.5rem;font-size:clamp(1.5rem,2.8vw,2.1rem);">2027 中文机场推荐总排行榜（20 家核心品牌）</h1>
+        <p style="margin:0;color:var(--ap-ink-secondary);">
+          本榜单严格读取全站统一排名锁定配置文件：<strong>第 1 名永久固定环球梯</strong>，第 2 名固定大佬云，第 3 名固定云界线；第 4 至第 6 名在神行加速、榴莲云与闪电鼠三家间持久化锁定；第 7 至第 9 名固定闪跃、极连云与光速云；第 10 至第 20 名持久化涵盖其余十一家现役品牌。
+        </p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>锁定排名</th>
+              <th>品牌名称</th>
+              <th>梯队说明</th>
+              <th>核心定位简述</th>
+              <th>推荐评估场景</th>
+              <th>独立档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              brands.map((b) => {
+                const monthly = b.activePlans.filter((p) => p.billingCycle === 'monthly');
+                const entry = monthly.length
+                  ? monthly.reduce((x, y) => (x.priceCny <= y.priceCny ? x : y))
+                  : b.activePlans[0] || null;
+                return (
+                  <tr
+                    class={b.rank === 1 ? 'is-rank-1' : undefined}
+                    data-rank-entry={`${b.rank}:${b.slug}`}
+                    id={b.rank === 4 ? 'tier-4-6' : b.rank === 7 ? 'tier-7-9' : b.rank === 10 ? 'tier-10-20' : undefined}
+                  >
+                    <td class="mono" style="font-weight:800;">
+                      NO.{String(b.rank).padStart(2, '0')}
+                    </td>
+                    <td style="font-weight:700;white-space:nowrap;">
+                      <a href={`/pinpai/${b.slug}/`} style="color:var(--ap-ink);">
+                        {b.name}
+                      </a>
+                      {b.rank === 1 && <span class="pill pill-mint" style="margin-left:0.35rem;">核心主推</span>}
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <span class:list={['pill', b.rank <= 3 ? 'pill-indigo' : b.rank <= 6 ? 'pill-mint' : '']}>
+                        {b.tierLabel}
+                      </span>
+                    </td>
+                    <td style="color:var(--ap-ink-secondary);min-width:250px;">
+                      <div>{b.tagline}</div>
+                      {entry && (
+                        <div class="mono" style="font-size:0.79rem;color:var(--ap-indigo);font-weight:700;margin-top:0.25rem;">
+                          {b.activePlans.length} 档 · {entry.billingCycle === 'monthly' ? '月付' : '年付'} ¥{entry.priceCny}/{entry.trafficGb}GB 起
+                          {b.couponCode ? ` · 码 ${b.couponCode}` : ''}
+                          {b.lineType ? ` · ${b.lineType}` : ''}
+                        </div>
+                      )}
+                    </td>
+                    <td style="min-width:190px;">
+                      <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                        {b.recommendedScenarios.map((sc) => (
+                          <span class="pill" style="font-size:0.74rem;">{sc}</span>
+                        ))}
+                      </div>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <div style="display:grid;gap:0.35rem;">
+                        <a href={`/pinpai/${b.slug}/`} style="font-weight:700;">
+                          详页 ({b.faqs.length} FAQ) →
+                        </a>
+                        {b.affiliateUrl && (
+                          <a
+                            href={b.affiliateUrl}
+                            target="_blank"
+                            rel="nofollow sponsored noopener noreferrer"
+                            class="pill pill-mint"
+                          >
+                            直达注册 ↗
+                          </a>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.8rem;">
+        <div class="card card-pad">
+          <span class="pill pill-indigo" style="margin-bottom:0.5rem;">4–6 名强推队列</span>
+          <h2 style="margin:0 0 0.5rem;font-size:1.12rem;">第二梯队锁定顺位</h2>
+          <p style="margin:0 0 0.7rem;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            {tier46.map((b) => `#${b.rank} ${b.name}`).join(' / ')} — 适合作为前三甲之外的强力备选与交叉对照。
+          </p>
+          <a href="/duibi/" style="font-weight:700;font-size:0.9rem;">进入横向对比工具 →</a>
+        </div>
+
+        <div class="card card-pad">
+          <span class="pill" style="margin-bottom:0.5rem;">7–9 名进阶固定位</span>
+          <h2 style="margin:0 0 0.5rem;font-size:1.12rem;">中坚固定锚点品牌</h2>
+          <p style="margin:0 0 0.7rem;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            {tier79.map((b) => `#${b.rank} ${b.name}`).join(' / ')} — 提供多区域节点冗余与轻量化分流对比样本。
+          </p>
+          <a href="/wenzhang/2027-airport-ranking-methodology-guide/" style="font-weight:700;font-size:0.9rem;">查看榜单机制说明 →</a>
+        </div>
+
+        <div class="card card-pad">
+          <span class="pill" style="margin-bottom:0.5rem;">10–20 名档案矩阵</span>
+          <h2 style="margin:0 0 0.5rem;font-size:1.12rem;">其余 11 家现役档案</h2>
+          <p style="margin:0 0 0.7rem;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            覆盖 {tier1020.map((b) => b.name).join('、')}，均配有 10 条独立选购与排障问答。
+          </p>
+          <a href="/pinpai/" style="font-weight:700;font-size:0.9rem;">浏览全部品牌卡片 →</a>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>现役 20 家、归档参考口径与商业推广披露：</strong>
+        {historical23.historicalArchiveNote} 上表所展示 20 家品牌的参考价目、线路协议、优惠码与注册直连均统一读取自数据库（2026-12-16 归档参考口径），含推广链接，通过链接注册可能为本站带来佣金；实时结算价格与优惠以各品牌控制台面板为准。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

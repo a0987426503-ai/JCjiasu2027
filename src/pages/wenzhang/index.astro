@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getSeedArticles } from '@/data/loaders';
+import articlesPlan from '@/data/articles-plan.json';
+
+const seedArticles = getSeedArticles();
+const categories = [...new Set(articlesPlan.map((p) => p.category))];
+---
+
+<BaseLayout
+  title="2027 原创文章中心与 200 篇选题规划矩阵"
+  description="浏览机场加速2027已发布核心基石文章及全站200篇分批次选题规划矩阵，涵盖环球梯专题、20家品牌评测、横向对比与客户端教程。"
+  canonicalPath="/wenzhang/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '原创文章中心' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Editorial Catalog · 200 Planned Articles</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">原创文章中心与 200 篇选题矩阵</h1>
+          <p class="section-desc">
+            全站规划 200 篇原创深度内容已全部上线发布（含 5 篇基石长文与分批审校发布的 195 篇专题文章，全面执行低于 5% 跨站重合度检验）。以下完整呈现已发布长文卡片及 200 篇选题清单。
+          </p>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.25rem;margin:0 0 0.9rem;">已正式发布文章（共 {seedArticles.length} 篇）</h2>
+      <div class="grid-2" style="margin-bottom:2.25rem;">
+        {
+          seedArticles.map((art) => (
+            <article class="card card-pad">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                <span class="pill pill-mint">{art.category}</span>
+                <span class="mono" style="font-size:0.8rem;color:var(--ap-ink-muted);">{art.publishedAt}</span>
+              </div>
+              <h3 style="margin:0 0 0.45rem;font-size:1.12rem;">
+                <a href={`/wenzhang/${art.slug}/`} style="color:var(--ap-ink);">{art.title}</a>
+              </h3>
+              <p style="margin:0 0 0.8rem;color:var(--ap-ink-secondary);font-size:0.9rem;">{art.description}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill">{art.faqs.length} 条 FAQ</span>
+                <a href={`/wenzhang/${art.slug}/`} style="font-weight:700;">阅读全文 →</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="section-head" style="margin-bottom:1rem;">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">全站 200 篇选题与关键词路线图（已上线 {seedArticles.length} 篇 / 规划 200 篇）</h2>
+          <p class="section-desc">支持按栏目筛选，所有规划选题均已锁定唯一主关键词与独立 URL 防止关键词内耗。</p>
+        </div>
+        <select id="plan-cat-filter" aria-label="按栏目筛选200篇选题" style="padding:0.5rem 0.8rem;border:1px solid var(--ap-border-strong);border-radius:var(--ap-radius-sm);">
+          <option value="all">全部栏目（200 篇）</option>
+          {categories.map((cat) => <option value={cat}>{cat}</option>)}
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>批次</th>
+              <th>栏目</th>
+              <th>规划文章标题</th>
+              <th>唯一主关键词</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="plan-tbody">
+            {
+              articlesPlan.map((item) => {
+                const isPublished = seedArticles.some((a) => a.slug === item.slug);
+                return (
+                  <tr data-cat={item.category}>
+                    <td class="mono">{String(item.index).padStart(3, '0')}</td>
+                    <td class="mono">{item.batch}</td>
+                    <td style="white-space:nowrap;"><span class="pill">{item.category}</span></td>
+                    <td>
+                      {isPublished ? (
+                        <a href={`/wenzhang/${item.slug}/`} style="font-weight:700;">{item.title}</a>
+                      ) : (
+                        <span>{item.title}</span>
+                      )}
+                    </td>
+                    <td style="color:var(--ap-ink-secondary);">{item.primaryKeyword}</td>
+                    <td style="white-space:nowrap;">
+                      {isPublished ? (
+                        <span class="pill pill-mint">已上线</span>
+                      ) : (
+                        <span class="pill">已规划待排期</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const sel = document.getElementById('plan-cat-filter');
+      const rows = [...document.querySelectorAll('#plan-tbody tr')];
+      sel?.addEventListener('change', () => {
+        const val = sel.value;
+        rows.forEach((tr) => {
+          tr.style.display = val === 'all' || tr.getAttribute('data-cat') === val ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import type { RankedBrand } from '@/data/loaders';
+
+interface Props {
+  brand: RankedBrand;
+  headingId?: string;
+}
+
+const { brand, headingId = `${brand.slug}-plans-heading` } = Astro.props;
+const plans = brand.activePlans;
+const monthlyPlans = plans.filter((p) => p.billingCycle === 'monthly');
+const minMonthly = monthlyPlans.length
+  ? monthlyPlans.reduce((a, b) => (a.priceCny <= b.priceCny ? a : b))
+  : null;
+
+function calcUnitPrice(price: number, gb: number | null, cycle: string): string {
+  if (!gb || gb <= 0) return '-';
+  const totalGb = cycle === 'annual' ? gb * 12 : gb;
+  return `¥${(price / totalGb).toFixed(4)}`;
+}
+
+function cycleLabel(cycle: string): string {
+  if (cycle === 'annual') return '按年续费 · 每月重计';
+  if (cycle === 'monthly') return '按月续费 · 每月重计';
+  if (cycle === 'onetime') return '一次性买断 · 不清零';
+  if (cycle === 'custom') return '年付弹性总量';
+  return cycle;
+}
+---
+
+<section class="card card-pad" aria-labelledby={headingId}>
+  <div class="section-head" style="margin-bottom:1rem;">
+    <div>
+      <span class="section-kicker">统一数据底座 · 归档版本 2026-12-16</span>
+      <h2 id={headingId} style="margin:0;font-size:1.3rem;">{brand.name} {plans.length} 档参考资费与配额拆解</h2>
+    </div>
+    <span class="pill pill-mint mono">
+      {plans.length} 档方案{minMonthly ? ` · 月付 ¥${minMonthly.priceCny} 起` : ''}
+    </span>
+  </div>
+
+  <div class="notice-box" style="margin-bottom:1rem;">
+    <strong>数据源与版本提示：</strong>
+    下表资费整理自 2026-12-16 最新最高指令与授权归档参考口径，保留来源与版本标注；在尚未二次复核实时控制台前，请将具体折扣与最终付款额以官网结算页实显为准。
+    {brand.slug === 'huanqiuti' && ' 已废止的 15 元历史方案已彻底永久移除。'}
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>档位称谓</th>
+          <th>结算机制</th>
+          <th>归档标价</th>
+          <th>单期流量</th>
+          <th>一倍等效单价</th>
+          <th>周期细节与选型适用说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          plans.map((p) => (
+            <tr>
+              <td style="font-weight:700;white-space:nowrap;">{p.name}</td>
+              <td style="white-space:nowrap;">
+                <span class:list={['pill', p.billingCycle === 'onetime' ? '' : 'pill-indigo']}>
+                  {cycleLabel(p.billingCycle)}
+                </span>
+              </td>
+              <td class="mono" style="font-weight:800;white-space:nowrap;">¥{p.priceCny}</td>
+              <td class="mono" style="white-space:nowrap;">
+                {p.trafficGb ? `${p.trafficGb} GB` : '-'}
+              </td>
+              <td class="mono" style="white-space:nowrap;color:var(--ap-indigo);">
+                {calcUnitPrice(p.priceCny, p.trafficGb, p.billingCycle)}/GB
+              </td>
+              <td style="color:var(--ap-ink-secondary);min-width:220px;">
+                <div>{p.resetRule}</div>
+                {p.notes && <div style="font-size:0.82rem;color:var(--ap-ink-muted);margin-top:0.15rem;">{p.notes}</div>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

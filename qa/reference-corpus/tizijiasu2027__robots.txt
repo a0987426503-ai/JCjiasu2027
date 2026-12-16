@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tizijiasu2027.top/sitemap-index.xml

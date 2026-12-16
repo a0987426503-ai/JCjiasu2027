@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.1.0",
+  "brandSlug": "huanqiuti",
+  "brandName": "环球梯",
+  "rank": 1,
+  "isPrimaryRecommendation": true,
+  "ssotPolicy": {
+    "authoritativeSourceRule": "已有价格与套餐数据保留明确来源与归档版本；未经当前官网实时面板二次核验前，页面必须如实标明归档参考口径，不得未经核实宣称为当前实时价格。",
+    "bannedPricesCny": [15],
+    "bannedPlanLabels": ["15元套餐", "15元/月", "¥15", "15 CNY"],
+    "enforcement": "15元已取消套餐永久禁止进入现售数据、文章、FAQ、价格统计、JSON-LD、搜索索引及构建产物。"
+  },
+  "sourceState": {
+    "dataStatus": "archived_reference_from_directive_and_tizijiasu2027",
+    "sourceAttribution": "2026-12-16 最高指令第七部分（10档/最低月付19元110GB/学生96元年/HQ66/推广链接）及授权只读参考项目 tizijiasu2027.top 档案（2026-12-16 归档）",
+    "archiveDate": "2026-12-16",
+    "livePanelVerifiedAt": null,
+    "officialUrl": null,
+    "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+    "inviteCode": "j5VBUvw0",
+    "couponCode": "HQ66",
+    "disclosureText": "含推广链接，通过链接注册可能为本站带来佣金。"
+  },
+  "summaryMetrics": {
+    "planCount": 10,
+    "minMonthlyCny": 19,
+    "minMonthlyTrafficGb": 110,
+    "studentAnnualCny": 96,
+    "studentMonthlyResetGb": 60
+  },
+  "activePlans": [
+    {
+      "name": "环球学生套餐",
+      "billingCycle": "annual",
+      "priceCny": 96,
+      "trafficGb": 60,
+      "resetRule": "年付（按月重置 60GB，全年合计 720GB，折合 ¥8.00/月）",
+      "notes": "轻量全年常驻与学术资料查阅参考方案",
+      "verifiedSource": "最高指令第七部分 & tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球轻享",
+      "billingCycle": "monthly",
+      "priceCny": 19,
+      "trafficGb": 110,
+      "resetRule": "月付（按月重置 110GB）",
+      "notes": "最低月付起步参考档，适合首次试水验证本地网络",
+      "verifiedSource": "最高指令第七部分 & tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球畅游",
+      "billingCycle": "monthly",
+      "priceCny": 39,
+      "trafficGb": 280,
+      "resetRule": "月付（按月重置 280GB）",
+      "notes": "中等日常与高清流媒体、AI 工作流均衡档",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球进阶",
+      "billingCycle": "monthly",
+      "priceCny": 52,
+      "trafficGb": 420,
+      "resetRule": "月付（按月重置 420GB）",
+      "notes": "多终端并发与较高频率海外协作参考档",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球尊享",
+      "billingCycle": "monthly",
+      "priceCny": 69,
+      "trafficGb": 600,
+      "resetRule": "月付（按月重置 600GB）",
+      "notes": "高频大流量下载及跨平台常驻参考档",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球极客",
+      "billingCycle": "monthly",
+      "priceCny": 128,
+      "trafficGb": 1200,
+      "resetRule": "月付（按月重置 1200GB）",
+      "notes": "重度研发同步与高带宽传输需求大配额档",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球备用包",
+      "billingCycle": "onetime",
+      "priceCny": 39,
+      "trafficGb": 30,
+      "resetRule": "一次性不限时（不按月清零）",
+      "notes": "轻量化跨周期安全垫及短途差旅备用参考包",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球随行包",
+      "billingCycle": "onetime",
+      "priceCny": 99,
+      "trafficGb": 80,
+      "resetRule": "一次性不限时（不按月清零）",
+      "notes": "中量级不限时移动备线参考方案",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球灵活包",
+      "billingCycle": "onetime",
+      "priceCny": 299,
+      "trafficGb": 400,
+      "resetRule": "一次性不限时（不按月清零）",
+      "notes": "跨季度弹性储备与高波动用量补充包",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    },
+    {
+      "name": "环球海量包",
+      "billingCycle": "onetime",
+      "priceCny": 688,
+      "trafficGb": 1000,
+      "resetRule": "一次性不限时（不按月清零）",
+      "notes": "超大容量长周期按量储备参考包",
+      "verifiedSource": "tizijiasu2027.top 2026-12-16 归档参考口径"
+    }
+  ],
+  "publicGuidance": {
+    "pricingNote": "以下 10 档参考方案、优惠码 HQ66 及直达入口均依据 2026-12-16 归档资料统一读取自 SSOT；下单时的实时折后金额、折扣条件及最新变动请以品牌控制台结账页为准。",
+    "evaluationFocus": [
+      "固定榜单第 1 名核心主推品牌，优先建设独立档案、10 档梯度比价与 19 家横向对照入口。",
+      "套餐涵盖 6 档周期付（学生年付 ¥96/年、月付 ¥19/110GB 起）与 4 档一次性不限时流量包，永久剔除已取消的 15 元档位。",
+      "重点关注晚高峰跨境稳定性、主流开源客户端订阅兼容性及结账优惠码 HQ66 校验流程。"
+    ]
+  }
+}

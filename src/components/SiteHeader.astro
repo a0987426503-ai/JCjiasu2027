@@ -1,0 +1,91 @@
+---
+import BrandMark from './BrandMark.astro';
+import { PRIMARY_NAV, SITE } from '@/data/site';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label={SITE.name}>
+      <BrandMark size={36} />
+      <span class="brand-wordmark">
+        <span class="brand-title">{SITE.name}</span>
+        <span class="brand-sub">AEROPULSE · 2027</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {
+        PRIMARY_NAV.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              class:list={['nav-link', { 'is-active': isActive }]}
+            >
+              <span>{item.label}</span>
+              {item.badge && <span class="nav-badge">{item.badge}</span>}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a href="/sousuo/" class="search-pill" aria-label="站内搜索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20L16.5 16.5" stroke-linecap="round" />
+        </svg>
+        <span>搜索</span>
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="打开导航菜单"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+    <nav class="mobile-nav-grid" aria-label="移动端主导航">
+      {
+        PRIMARY_NAV.map((item) => (
+          <a href={item.href} class="nav-link">
+            <span>{item.label}</span>
+            {item.badge && <span class="nav-badge">{item.badge}</span>}
+          </a>
+        ))
+      }
+      <a href="/wenzhang/" class="nav-link"><span>200篇规划与文章</span></a>
+      <a href="/sousuo/" class="nav-link"><span>站内全文检索</span></a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      drawer.hidden = !isOpen;
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+  })();
+</script>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getRankedBrands, getSeedArticles } from '@/data/loaders';
+
+const brands = getRankedBrands();
+const articles = getSeedArticles();
+---
+
+<BaseLayout
+  title="2027 机场深度评测中心"
+  description="机场加速2027评测与核验中心：汇聚环球梯核心评测框架、20家独立档案、单GB计费模型与晚高峰实操观察标准。"
+  canonicalPath="/ceping/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '机场评测中心' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">精密评测实验室 · 专题纵览</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">2027 机场深度评测中心</h1>
+          <p class="section-desc">
+            拒绝用空洞跑分截图替代消费真相。本频道围绕榜单核心品牌定位、计费条款明晰度、晚高峰观察思路以及桌面与移动软件适配度建立客观评测坐标。
+          </p>
+        </div>
+        <a href="/fangfalun/" class="btn btn-outline">查看独立评测方法论 →</a>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="card card-pad">
+          <div style="font-weight:800;margin-bottom:0.35rem;">一、消费真实性校验</div>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            所有品牌档位与价格仅采信确认的当期控制台原文，绝不沿用废止旧快照或捏造不存在的折扣券误导预算规划。
+          </p>
+        </div>
+        <div class="card card-pad">
+          <div style="font-weight:800;margin-bottom:0.35rem;">二、日常晚高峰观测逻辑</div>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            引导读者结合自身宽带运营商在晚间黄金窗口检验网页首包响应与长连接连续性，用真实体验代替单一空载测速图。
+          </p>
+        </div>
+        <div class="card card-pad">
+          <div style="font-weight:800;margin-bottom:0.35rem;">三、主备容灾结构思维</div>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.9rem;">
+            协助用户以第 1 名环球梯建立基线参照，再结合第二梯队或按量方案构建抗单点故障的日常连接体系。
+          </p>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.25rem;margin:0 0 0.9rem;">首期上线的核心评测与方法专题</h2>
+      <div class="grid-2" style="margin-bottom:2rem;">
+        {
+          articles.map((art) => (
+            <article class="card card-pad">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <span class="pill pill-indigo">{art.category}</span>
+                <span class="mono" style="font-size:0.8rem;color:var(--ap-ink-muted);">{art.updatedAt}</span>
+              </div>
+              <h3 style="margin:0 0 0.45rem;font-size:1.12rem;">
+                <a href={`/wenzhang/${art.slug}/`} style="color:var(--ap-ink);">{art.title}</a>
+              </h3>
+              <p style="margin:0 0 0.85rem;color:var(--ap-ink-secondary);font-size:0.9rem;">{art.description}</p>
+              <a href={`/wenzhang/${art.slug}/`} style="font-weight:700;font-size:0.9rem;">阅读详细评测 →</a>
+            </article>
+          ))
+        }
+      </div>
+
+      <h2 style="font-size:1.25rem;margin:0 0 0.9rem;">20 家机场独立品牌档案快速直达</h2>
+      <div class="grid-4">
+        {
+          brands.map((b) => (
+            <a href={`/pinpai/${b.slug}/`} class="card card-pad" style="color:var(--ap-ink);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+                <span class="pill mono">NO.{b.rank}</span>
+                <span style="font-size:0.8rem;color:var(--ap-ink-muted);">{b.faqs.length} 条问答</span>
+              </div>
+              <div style="font-weight:800;font-size:1.05rem;">{b.name}</div>
+              <div style="font-size:0.84rem;color:var(--ap-ink-secondary);margin-top:0.25rem;">{b.tierLabel}</div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

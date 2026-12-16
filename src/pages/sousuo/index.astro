@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getRankedBrands, getSeedArticles } from '@/data/loaders';
+
+const brands = getRankedBrands();
+const featuredArticles = getSeedArticles().slice(0, 10);
+const totalArticleCount = getSeedArticles().length;
+---
+
+<BaseLayout
+  title="站内全文搜索（品牌、文章与 FAQ 即时检索）"
+  description="机场加速2027基于静态全文索引构建的纯本地搜索引擎，零数据上传，即时直达20家核心品牌、深度长文与数百条问答。"
+  canonicalPath="/sousuo/"
+  noindex={true}
+  robotsContent="noindex, follow"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">纯本地静态索引 · 零隐私回传</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">站内全文检索工作台</h1>
+          <p class="section-desc">
+            键入品牌名字、计费疑问、分流策略或错误提示关键字，站内静态索引完全在当前浏览器窗口中执行检索匹配，不会向任何外部服务器发送搜索记录。
+          </p>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:1.75rem;">
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+        <div id="search-container"></div>
+        <noscript>
+          <p style="color:var(--ap-ink-secondary);">当前浏览器暂未开启脚本执行功能，您可以通过下方快捷索引目录直接定位所需档案与专题文章。</p>
+        </noscript>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:1.75rem;">
+        <h2 style="margin:0 0 0.65rem;font-size:1.15rem;">高效检索建议与高频搜索示例</h2>
+        <div class="grid-3">
+          <div>
+            <div style="font-weight:700;margin-bottom:0.25rem;">按品牌名称直搜</div>
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.88rem;">
+              尝试输入任意一家品牌中文简称（例如输入品牌名或对应拼音别名），可一并查出该品牌独立档案与关联比较专题。
+            </p>
+          </div>
+          <div>
+            <div style="font-weight:700;margin-bottom:0.25rem;">按计费与成本关键词搜</div>
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.88rem;">
+              搜索“倍率”、“单GB”、“不限时”或“退款”，快速定位对应的计费模型拆解章节与解答。
+            </p>
+          </div>
+          <div>
+            <div style="font-weight:700;margin-bottom:0.25rem;">按故障症状关键词搜</div>
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.88rem;">
+              遇到连不上网或分流失效，可检索“超时”、“校时”、“虚拟网卡”或“订阅重置”直达排障步骤。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-pad">
+          <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">20 家机场品牌快捷档案索引</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            {
+              brands.map((b) => (
+                <a href={`/pinpai/${b.slug}/`} class="pill" style="color:var(--ap-ink);font-weight:700;">
+                  {b.name}档案（位次 {b.rank}）
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">精选代表专题直达（全库共 {totalArticleCount} 篇可全文检索）</h2>
+          <ul style="margin:0;padding-left:1.2rem;display:grid;gap:0.45rem;">
+            {
+              featuredArticles.map((a) => (
+                <li>
+                  <a href={`/wenzhang/${a.slug}/`}>{a.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+          <p style="margin:0.75rem 0 0;font-size:0.86rem;color:var(--ap-ink-secondary);">
+            如需浏览全部分类文章目录，可前往<a href="/wenzhang/">评测与专题总库（{totalArticleCount} 篇）</a>或直接上方输入关键词瞬间定位。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI === 'undefined') return;
+      const ui = new PagefindUI({
+        element: '#search-container',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入品牌名、套餐疑问、排障关键词或文章标题...',
+          zero_results: '未查到与 [SEARCH_TERM] 直接匹配的内容，请换用更简短的中文词组再试。',
+        },
+      });
+      const q = new URLSearchParams(window.location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+</BaseLayout>

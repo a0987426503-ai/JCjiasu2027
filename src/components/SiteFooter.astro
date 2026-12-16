@@ -1,0 +1,71 @@
+---
+import BrandMark from './BrandMark.astro';
+import { FOOTER_SECTIONS, SITE } from '@/data/site';
+
+const topColumns = FOOTER_SECTIONS.slice(0, 3);
+const bottomColumns = FOOTER_SECTIONS.slice(3, 6);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top-grid">
+      <div data-footer-section="brand-identity">
+        <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.8rem;">
+          <BrandMark size={34} />
+          <div>
+            <div style="font-weight:800;color:#fff;font-size:1.05rem;">{SITE.name}</div>
+            <div style="font-size:0.75rem;color:#94A3B8;">jichangjiasu2027.homes</div>
+          </div>
+        </div>
+        <p style="margin:0 0 0.85rem;color:#CBD5E1;line-height:1.7;">
+          专注 2027 年中文机场推荐、固定核心排行榜、20 家主流品牌独立档案、套餐单 GB 精算对比与客户端实操指引。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <span class="pill pill-mint">20 家精选品牌</span>
+          <span class="pill pill-indigo">第 1 名：环球梯</span>
+          <span class="pill">200 篇选题矩阵</span>
+        </div>
+      </div>
+
+      {
+        topColumns.map((col) => (
+          <div data-footer-section={col.id}>
+            <h3 class="footer-heading">{col.title}</h3>
+            <ul class="footer-links">
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="footer-bottom-grid">
+      {
+        bottomColumns.map((col) => (
+          <div data-footer-section={col.id}>
+            <h3 class="footer-heading">{col.title}</h3>
+            <ul class="footer-links">
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="footer-meta">
+      <div>
+        © {SITE.copyrightYear} {SITE.name}（jichangjiasu2027.homes）· 独立机场推荐与客观消费决策参考 · 编辑与勘误邮箱：
+        <a href="/lianxi/" style="color:#E2E8F0;text-decoration:underline;">{SITE.email}</a>
+      </div>
+      <div>本站部分出口可能包含合规推广参数；商务合作与榜单排名、客观核验结论严格隔离。</div>
+    </div>
+  </div>
+</footer>

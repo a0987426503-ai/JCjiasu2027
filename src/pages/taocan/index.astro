@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import CostCalculator from '@/components/CostCalculator.astro';
+import HuanyutiPlansTable from '@/components/HuanyutiPlansTable.astro';
+import HuanyutiPromoActions from '@/components/HuanyutiPromoActions.astro';
+import { getRankedBrands } from '@/data/loaders';
+
+const brands = getRankedBrands();
+---
+
+<BaseLayout
+  title="2027 机场套餐价格比较与单 GB 真实成本精算中心"
+  description="机场加速2027套餐比价中心：内嵌单GB真实成本精算器（含节点倍率与手续费折算），并系统拆解月付、季付、年付及不限时流量包决策逻辑。"
+  canonicalPath="/taocan/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '套餐比价与计算器' }]} />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">资费梯度拆解与单 GB 精算模型</span>
+          <h1 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">套餐比较与单 GB 成本精算中心</h1>
+          <p class="section-desc">
+            拒绝引用任何过时历史价格截图冒充现行售价。通过下方交互算价工具带入任意品牌控制台的当前真实标价，即可消除节点倍率与支付费率造成的视觉盲区。
+          </p>
+        </div>
+        <a href="/wenzhang/airport-plan-cost-per-gb-model-2027/" class="btn btn-outline">阅读单 GB 精算模型长文 →</a>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <CostCalculator />
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <HuanyutiPlansTable />
+        <div class="card card-pad" style="margin-top:0.9rem;">
+          <HuanyutiPromoActions />
+        </div>
+      </div>
+
+      <div class="notice-box" style="margin-bottom:2rem;">
+        <strong>现售定价与红线声明：</strong>
+        本站对所有品牌执行统一数据库驱动与来源标注规范。特别提醒：网上偶见的环球梯 15 元历史档位已正式永久取消，切勿将其用于当前预算核算。全部 20 家品牌的归档参考价目与优惠码统一源自 2026-12-16 最高指令及授权参考归档，实际实时结算价格以官网控制台为准。
+      </div>
+
+      <section class="card card-pad" style="margin-bottom:2rem;">
+        <div class="section-head" style="margin-bottom:1rem;">
+          <div>
+            <span class="section-kicker">20 家品牌统一资费对照 · 归档参考 2026-12-16</span>
+            <h2 style="margin:0;font-size:1.3rem;">20 家机场起步参考资费与优惠码汇总表</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>榜位</th>
+                <th>品牌</th>
+                <th>档数</th>
+                <th>起步参考方案（归档）</th>
+                <th>专线与协议</th>
+                <th>优惠码</th>
+                <th>注册直达</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                brands.map((b) => {
+                  const monthly = b.activePlans.filter((p) => p.billingCycle === 'monthly');
+                  const entry = monthly.length
+                    ? monthly.reduce((x, y) => (x.priceCny <= y.priceCny ? x : y))
+                    : b.activePlans[0] || null;
+                  return (
+                    <tr class={b.rank === 1 ? 'is-rank-1' : undefined}>
+                      <td class="mono" style="font-weight:800;">#{b.rank}</td>
+                      <td style="font-weight:700;white-space:nowrap;">
+                        <a href={`/pinpai/${b.slug}/`}>{b.name}</a>
+                      </td>
+                      <td class="mono">{b.activePlans.length} 档</td>
+                      <td class="mono" style="white-space:nowrap;">
+                        {entry ? `¥${entry.priceCny} / ${entry.trafficGb}GB (${entry.billingCycle === 'monthly' ? '月付' : '年付'})` : '-'}
+                      </td>
+                      <td style="white-space:nowrap;">{b.lineType || '-'} · {(b.protocols || []).join('/')}</td>
+                      <td class="mono">{b.couponCode || '官网实时'}</td>
+                      <td style="white-space:nowrap;">
+                        {b.affiliateUrl && (
+                          <a
+                            href={b.affiliateUrl}
+                            target="_blank"
+                            rel="nofollow sponsored noopener noreferrer"
+                            class="pill pill-mint"
+                          >
+                            注册 ↗
+                          </a>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:0.65rem;font-size:0.8rem;color:var(--ap-ink-muted);">
+          含推广链接，通过链接注册可能为本站带来佣金。
+        </div>
+      </section>
+
+      <section class="card card-pad" style="margin-bottom:2rem;">
+        <h2 style="margin:0 0 0.75rem;font-size:1.25rem;">四步核算机场真实单 GB 支出实战演示</h2>
+        <p style="margin:0 0 0.85rem;color:var(--ap-ink-secondary);font-size:0.93rem;">
+          很多消费纠纷源于只看标价不看倍率。假定某用户在任意官网选中了一款月度配额为 100GB、实际结算含通道费共 30 元的方案：如果所选高速入口的扣除系数为一倍，则实际每 GB 折合 0.300 元；但若核心线路标注两倍扣费，实际可用总数据量就会被压缩至 50GB，等效单 GB 成本直接翻倍至 0.600 元。同理，在计算按年续费套餐时，务必将全年实际到账月度总额拆回单个自然月，再与个人上月终端流量统计面板对账，才能彻底避开盲目买大造成配额闲置浪费。
+        </p>
+      </section>
+
+      <h2 style="font-size:1.25rem;margin:0 0 0.9rem;">三大主流计费周期选购分工</h2>
+      <div class="grid-3">
+        <div class="card card-pad">
+          <span class="pill pill-mint" style="margin-bottom:0.5rem;">首选试水模式</span>
+          <h3 style="margin:0 0 0.45rem;font-size:1.12rem;">月付标准套餐</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.92rem;">
+            初次接入任何机场品牌都应从单月最低可行周期出发，连续在本地宽带环境下观察两周晚高峰真实响应，彻底把选错线路的沉没成本锁死在最小限度。
+          </p>
+        </div>
+        <div class="card card-pad">
+          <span class="pill pill-indigo" style="margin-bottom:0.5rem;">稳态摊薄成本</span>
+          <h3 style="margin:0 0 0.45rem;font-size:1.12rem;">季付 / 年付长周期</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.92rem;">
+            仅适用于已经过至少一到两个完整周期验证稳定、且个人月均流量消耗区间清晰的用户。下单前务必核实是否支持工单通道与续费同价策略。
+          </p>
+        </div>
+        <div class="card card-pad">
+          <span class="pill" style="margin-bottom:0.5rem;">安全垫备选</span>
+          <h3 style="margin:0 0 0.45rem;font-size:1.12rem;">按量不限时流量包</h3>
+          <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.92rem;">
+            适合低频应急检索或担任主力机场（如环球梯）之外的灾备副通道。留意控制台条款中关于长期未活跃休眠回收和特殊节点倍率扣费规则。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

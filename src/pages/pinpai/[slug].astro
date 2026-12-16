@@ -1,0 +1,164 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FaqBlock from '@/components/FaqBlock.astro';
+import BrandPromoActions from '@/components/BrandPromoActions.astro';
+import BrandPlansTable from '@/components/BrandPlansTable.astro';
+import { getRankedBrands, getSeedArticles } from '@/data/loaders';
+
+export function getStaticPaths() {
+  const brands = getRankedBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const allBrands = getRankedBrands();
+const peerBrands = allBrands.filter((b) => b.slug !== brand.slug).slice(0, 4);
+const relatedArticles = getSeedArticles()
+  .filter((a) => a.relatedBrands.includes(brand.slug))
+  .sort((a, b) => {
+    const aDirect = (a.title.includes(brand.name) ? 2 : 0) + (a.relatedBrands[0] === brand.slug ? 1 : 0);
+    const bDirect = (b.title.includes(brand.name) ? 2 : 0) + (b.relatedBrands[0] === brand.slug ? 1 : 0);
+    return bDirect - aDirect;
+  })
+  .slice(0, 4);
+---
+
+<BaseLayout
+  title={`${brand.name} 2027 独立品牌档案（排行榜第 ${brand.rank} 名）`}
+  description={`${brand.name}在机场加速2027排行榜位列第${brand.rank}名：${brand.tagline} 含客户端兼容指引、选购核查清单及${brand.faqs.length}条独立FAQ。`}
+  canonicalPath={`/pinpai/${brand.slug}/`}
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: '品牌档案馆', href: '/pinpai/' },
+      { label: `${brand.name}（第 ${brand.rank} 名）` },
+    ]}
+  />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="card card-pad" style="margin-bottom:1.75rem;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.7rem;margin-bottom:0.85rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+            <span class:list={['pill mono', brand.rank === 1 ? 'pill-mint' : brand.rank <= 3 ? 'pill-indigo' : '']}>
+              排行榜 NO.{String(brand.rank).padStart(2, '0')}
+            </span>
+            <span class="pill">{brand.tierSummary}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            {
+              brand.rank === 1 && (
+                <a href="/huanqiuti/" class="btn btn-mint" style="padding:0.45rem 0.9rem;font-size:0.86rem;">
+                  进入环球梯旗舰专题
+                </a>
+              )
+            }
+            <a href={`/duibi/?a=${brand.slug}&b=${brand.slug === 'huanqiuti' ? 'dalaoyun' : 'huanqiuti'}`} class="btn btn-outline" style="padding:0.45rem 0.9rem;font-size:0.86rem;">
+              对比{brand.slug === 'huanqiuti' ? '大佬云' : '第 1 名环球梯'}
+            </a>
+          </div>
+        </div>
+
+        <h1 style="margin:0 0 0.65rem;font-size:clamp(1.6rem,2.8vw,2.2rem);">{brand.name} · 2027 独立品牌档案</h1>
+        <p style="margin:0 0 1rem;color:var(--ap-ink-secondary);font-size:1.01rem;">{brand.editorialSummary}</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          {brand.lineType && <span class="pill pill-mint">{brand.lineType}</span>}
+          {brand.protocols?.map((pr) => <span class="pill mono">{pr}</span>)}
+          {brand.recommendedScenarios.map((sc) => <span class="pill pill-indigo">{sc}</span>)}
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.75rem;">
+        <section class="card card-pad">
+          <h2 style="margin:0 0 0.7rem;font-size:1.2rem;">核心评测关注维度</h2>
+          <ul style="margin:0;padding-left:1.2rem;color:var(--ap-ink-secondary);display:grid;gap:0.5rem;">
+            {brand.evaluationFocus.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="card card-pad">
+          <h2 style="margin:0 0 0.7rem;font-size:1.2rem;">客户端配置适配指引</h2>
+          <ul style="margin:0;padding-left:1.2rem;color:var(--ap-ink-secondary);display:grid;gap:0.5rem;">
+            {brand.clientGuidance.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.75rem;">
+        <section class="card card-pad">
+          <h2 style="margin:0 0 0.7rem;font-size:1.2rem;">下单前消费检查清单</h2>
+          <ol style="margin:0;padding-left:1.25rem;color:var(--ap-ink-secondary);display:grid;gap:0.5rem;">
+            {brand.selectionChecklist.map((item) => <li>{item}</li>)}
+          </ol>
+        </section>
+
+        <section class="card card-pad">
+          <h2 style="margin:0 0 0.7rem;font-size:1.2rem;">官网套餐与优惠入口说明</h2>
+          <div style="display:grid;gap:0.75rem;">
+            <p style="margin:0;color:var(--ap-ink-secondary);font-size:0.94rem;">
+              当前已从统一数据底座接入{brand.name} {brand.activePlans.length} 档参考方案（2026-12-16 归档参考口径{brand.couponCode ? `，优惠码 ${brand.couponCode}` : '，限时优惠以官网控制面板为准'}）。
+              {brand.officialUrl ? ` 已登记独立官网主域 ${brand.officialUrl}，并与推广入口分字段管理。` : ' 独立官网主域与推广直连分字段隔离管理，不将推广入口冒充官网主域。'}
+              {brand.slug === 'huanqiuti' && ' 已取消的 15 元历史档位已永久禁止展示。'}
+            </p>
+            <BrandPromoActions brand={brand} />
+          </div>
+        </section>
+      </div>
+
+      {
+        brand.activePlans.length > 0 && (
+          <div style="margin-bottom:1.75rem;">
+            <BrandPlansTable brand={brand} />
+          </div>
+        )
+      }
+
+      {
+        relatedArticles.length > 0 && (
+          <section class="card card-pad" style="margin-bottom:1.75rem;">
+            <h2 style="margin:0 0 0.85rem;font-size:1.2rem;">关联深度专题文章</h2>
+            <div class="grid-2">
+              {relatedArticles.map((art) => (
+                <a href={`/wenzhang/${art.slug}/`} class="card card-pad" style="color:inherit;">
+                  <span class="pill pill-indigo" style="margin-bottom:0.45rem;">{art.category}</span>
+                  <div style="font-weight:700;margin-bottom:0.3rem;">{art.title}</div>
+                  <div style="font-size:0.86rem;color:var(--ap-ink-secondary);">{art.description}</div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <section class="card card-pad" style="margin-bottom:1rem;">
+        <h2 style="margin:0 0 0.8rem;font-size:1.15rem;">同榜横向延伸对比</h2>
+        <div class="grid-4">
+          {
+            peerBrands.map((pb) => (
+              <a
+                href={`/duibi/?a=${brand.slug}&b=${pb.slug}`}
+                class="card"
+                style="padding:0.85rem;color:var(--ap-ink);"
+              >
+                <div class="mono" style="font-size:0.78rem;color:var(--ap-ink-muted);">NO.{pb.rank}</div>
+                <div style="font-weight:700;">{brand.name} vs {pb.name}</div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <FaqBlock
+        title={`${brand.name} 专属常见问题解答（10 条）`}
+        subtitle={`围绕${brand.name}（榜位第 ${brand.rank} 名）的使用场景、客户端适配、计费排查与选型比较独立编写。`}
+        faqs={brand.faqs}
+      />
+    </div>
+  </section>
+</BaseLayout>
